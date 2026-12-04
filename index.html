@@ -15,16 +15,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#04060c;
-  --bg-2:#070b14;
-  --panel:rgba(10,18,32,.78);
-  --line:rgba(120,160,255,.16);
-  --text:#e6edf7;
-  --muted:#8b9cb8;
-  --cyan:#2ee6f6;
-  --magenta:#e879f9;
-  --lime:#b6f24a;
-  --accent:#2ee6f6;
+  --bg:#02121d;
+  --bg-2:#04222f;
+  --panel:rgba(6,38,56,.72);
+  --line:rgba(140,235,255,.22);
+  --text:#ffffff;
+  --muted:#a9dcf0;
+  --cyan:#3ef2ff;
+  --magenta:#7cffcd;
+  --lime:#7cffb2;
+  --accent:#3ef2ff;
   --radius:18px;
   --display:'Orbitron',system-ui,sans-serif;
   --body:'Rajdhani',system-ui,sans-serif;
@@ -35,27 +35,34 @@ body{
   margin:0;
   min-height:100vh;
   background:
-    radial-gradient(900px 520px at 82% -8%, rgba(232,121,249,.15), transparent 62%),
-    radial-gradient(820px 520px at 8% 6%, rgba(46,230,246,.13), transparent 62%),
-    linear-gradient(180deg,#04060c 0%,#070b14 45%,#04060c 100%);
+    radial-gradient(1100px 620px at 50% -14%, rgba(90,235,255,.24), transparent 62%),
+    radial-gradient(900px 560px at 88% 8%, rgba(124,255,205,.12), transparent 64%),
+    radial-gradient(940px 640px at 6% 34%, rgba(46,140,255,.16), transparent 66%),
+    linear-gradient(180deg,#043246 0%,#04202f 38%,#02141f 74%,#010b12 100%);
   color:var(--text);
   font-family:var(--body);
   font-size:17px;
   line-height:1.6;
   overflow-x:hidden;
 }
+/* Rayos de luz y causticas del agua */
 body::before{
   content:"";
   position:fixed;
-  inset:0;
+  inset:-10%;
   z-index:0;
   pointer-events:none;
   background-image:
-    linear-gradient(rgba(120,160,255,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120,160,255,.045) 1px, transparent 1px);
-  background-size:64px 64px;
-  mask-image:radial-gradient(circle at 50% 18%, #000 25%, transparent 78%);
-  -webkit-mask-image:radial-gradient(circle at 50% 18%, #000 25%, transparent 78%);
+    repeating-linear-gradient(102deg, rgba(175,245,255,.055) 0 30px, transparent 30px 92px),
+    repeating-linear-gradient(-97deg, rgba(150,235,255,.045) 0 22px, transparent 22px 78px),
+    radial-gradient(ellipse 70% 44% at 50% -6%, rgba(255,255,255,.16), transparent 62%);
+  mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 46%, transparent 88%);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 46%, transparent 88%);
+  animation:causticDrift 22s ease-in-out infinite alternate;
+}
+@keyframes causticDrift{
+  0%{transform:translate3d(-2%,0,0) scale(1)}
+  100%{transform:translate3d(2%,1.5%,0) scale(1.05)}
 }
 body.locked{overflow:hidden}
 a{color:inherit}
@@ -66,8 +73,41 @@ main,footer,header{position:relative;z-index:1}
   inset:0;
   z-index:90;
   pointer-events:none;
-  opacity:.3;
-  background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px);
+  opacity:.55;
+  background:
+    repeating-linear-gradient(0deg, rgba(180,245,255,.035) 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse 120% 50% at 50% -12%, rgba(190,250,255,.14), transparent 60%);
+}
+/* Patron punteado que sigue al cursor sobre toda la pagina */
+.dotted-cursor{
+  position:fixed;
+  inset:0;
+  z-index:35;
+  pointer-events:none;
+  opacity:.55;
+  background-image:radial-gradient(circle, rgba(214,248,255,.85) 1px, transparent 1.7px);
+  background-size:9px 9px;
+  -webkit-mask-image:radial-gradient(circle 150px at var(--mx,-500px) var(--my,-500px), #000 0%, rgba(0,0,0,.55) 52%, transparent 78%);
+  mask-image:radial-gradient(circle 150px at var(--mx,-500px) var(--my,-500px), #000 0%, rgba(0,0,0,.55) 52%, transparent 78%);
+  transition:opacity .3s ease;
+}
+/* Patron punteado al pasar el cursor sobre los datos */
+:is(.chip,.skill-chip,.stat,.btn,.card-link,.channel,.profile-card,.skill-panel,.stage-card,.status-pill){
+  position:relative;
+}
+:is(.chip,.skill-chip,.stat,.btn,.card-link,.channel,.profile-card,.skill-panel,.stage-card,.status-pill)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,.6) 1px, transparent 1.7px);
+  background-size:8px 8px;
+  transition:opacity .28s ease;
+}
+:is(.chip,.skill-chip,.stat,.btn,.card-link,.channel,.profile-card,.skill-panel,.stage-card,.status-pill):hover::after{
+  opacity:.5;
 }
 .skip{
   position:fixed;
@@ -148,14 +188,14 @@ main,footer,header{position:relative;z-index:1}
 .btn-primary{
   background:linear-gradient(120deg, var(--cyan), var(--magenta));
   color:#04060c;
-  box-shadow:0 12px 34px rgba(46,230,246,.22);
+  box-shadow:0 12px 34px rgba(62,242,255,.22);
 }
 .btn-ghost{
   border-color:var(--line);
   background:rgba(255,255,255,.02);
   color:var(--text);
 }
-.btn-ghost:hover{border-color:var(--cyan); box-shadow:0 0 24px rgba(46,230,246,.14)}
+.btn-ghost:hover{border-color:var(--cyan); box-shadow:0 0 24px rgba(62,242,255,.14)}
 .btn:active{transform:translateY(0) scale(.985)}
 .ripple{
   position:absolute;
@@ -206,7 +246,7 @@ main,footer,header{position:relative;z-index:1}
   height:12px;
   background:linear-gradient(135deg, var(--cyan), var(--magenta));
   transform:rotate(45deg);
-  box-shadow:0 0 16px rgba(46,230,246,.7);
+  box-shadow:0 0 16px rgba(62,242,255,.7);
 }
 .nav-links{display:flex; align-items:center; gap:26px; margin-left:auto}
 .nav-links a{
@@ -242,12 +282,14 @@ main,footer,header{position:relative;z-index:1}
 }
 .nav-status strong{color:var(--cyan)}
 .nav-cv{padding:.62rem 1rem; font-size:.62rem}
+.nav-sfx{padding:.55rem .72rem; font-size:.85rem; line-height:1; letter-spacing:0}
+.nav-sfx.is-off{opacity:.6; border-style:dotted}
 .scroll-track{position:absolute; left:0; bottom:-1px; width:100%; height:2px; background:transparent}
 .scroll-bar{
   height:100%;
   width:0;
   background:linear-gradient(90deg, var(--cyan), var(--magenta));
-  box-shadow:0 0 12px rgba(46,230,246,.8);
+  box-shadow:0 0 12px rgba(62,242,255,.8);
   transition:width .08s linear;
 }
 .hero{padding:130px 0 70px}
@@ -271,7 +313,7 @@ main,footer,header{position:relative;z-index:1}
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  filter:drop-shadow(0 0 34px rgba(46,230,246,.22));
+  filter:drop-shadow(0 0 34px rgba(62,242,255,.22));
   animation:titleShift 10s ease-in-out infinite;
 }
 .hero-role{
@@ -323,80 +365,58 @@ main,footer,header{position:relative;z-index:1}
   width:360px;
   height:360px;
   border-radius:50%;
-  background:radial-gradient(circle, rgba(46,230,246,.18), rgba(232,121,249,.08) 45%, transparent 70%);
+  background:radial-gradient(circle, rgba(62,242,255,.18), rgba(124,255,205,.08) 45%, transparent 70%);
   filter:blur(6px);
 }
 .ring{
   position:absolute;
   width:300px;
   height:300px;
-  border:1px dashed rgba(46,230,246,.28);
+  border:1px dashed rgba(62,242,255,.28);
   border-radius:50%;
   animation:spin 26s linear infinite;
 }
 .ring-2{
   width:220px;
   height:220px;
-  border-color:rgba(232,121,249,.24);
+  border-color:rgba(124,255,205,.24);
   animation:spin 18s linear infinite reverse;
 }
-.cube-wrap{
+.hero-bubble{
   position:relative;
   z-index:2;
   display:grid;
   place-items:center;
-  width:220px;
-  height:220px;
-  padding:0;
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  animation:float 6s ease-in-out infinite;
+  width:min(370px, 82%);
+  aspect-ratio:1;
+  pointer-events:none;
+  animation:heroBob 9s ease-in-out infinite;
 }
-.cube-wrap.jump .cube-bob{animation:jump .65s ease}
-.cube-bob{display:grid; place-items:center; width:100%; height:100%}
-.cube-tilt{
-  display:grid;
-  place-items:center;
+.hero-bubble img{
   width:100%;
   height:100%;
-  transform-style:preserve-3d;
-  transition:transform .18s ease-out;
-  will-change:transform;
+  object-fit:contain;
+  filter:drop-shadow(0 30px 64px rgba(0,0,0,.55)) drop-shadow(0 0 64px rgba(62,242,255,.35));
+  animation:heroWobble 7s ease-in-out infinite alternate;
 }
-.cube{
-  --cube-a:#2ee6f6;
-  --cube-b:#e879f9;
-  position:relative;
-  width:132px;
-  height:132px;
-  transform-style:preserve-3d;
-  animation:spin 16s linear infinite;
-  transition:--cube-a .4s ease, --cube-b .4s ease;
-}
-.face{
-  position:absolute;
-  inset:0;
-  border:1px solid rgba(255,255,255,.42);
-  background:linear-gradient(135deg, var(--cube-a), var(--cube-b));
-  opacity:.82;
-  box-shadow:inset 0 0 26px rgba(255,255,255,.2), 0 0 28px rgba(0,0,0,.4);
-}
-.face::after{
+.hero-bubble::after{
   content:"";
   position:absolute;
-  inset:0;
-  background-image:
-    linear-gradient(rgba(0,0,0,.25) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.25) 1px, transparent 1px);
-  background-size:26px 26px;
+  inset:6%;
+  z-index:-1;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(62,242,255,.35), rgba(124,255,205,.14) 55%, transparent 72%);
+  filter:blur(16px);
+  animation:haloPulse 6s ease-in-out infinite;
 }
-.front{transform:translateZ(66px)}
-.back{transform:rotateY(180deg) translateZ(66px)}
-.right{transform:rotateY(90deg) translateZ(66px)}
-.left{transform:rotateY(-90deg) translateZ(66px)}
-.top{transform:rotateX(90deg) translateZ(66px)}
-.bottom{transform:rotateX(-90deg) translateZ(66px)}
+@keyframes heroBob{
+  0%,100%{transform:translateY(-14px)}
+  50%{transform:translateY(16px)}
+}
+@keyframes heroWobble{
+  0%{transform:scale(1) rotate(-2.5deg)}
+  100%{transform:scale(1.04) rotate(2.5deg)}
+}
 .stage-card{
   position:absolute;
   right:0;
@@ -447,196 +467,6 @@ main,footer,header{position:relative;z-index:1}
   text-transform:uppercase;
 }
 .section-lead{margin:0; color:var(--muted); font-size:1.05rem}
-.projects-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px}
-.project-card{
-  --rx:0deg;
-  --ry:0deg;
-  --mx:50%;
-  --my:0%;
-  position:relative;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:linear-gradient(160deg, rgba(13,22,40,.88), rgba(7,12,22,.92));
-  box-shadow:0 20px 60px rgba(0,0,0,.32);
-  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:transform .18s ease-out, border-color .28s ease, box-shadow .28s ease;
-}
-.project-card::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:1px;
-  background:linear-gradient(90deg, transparent, var(--t1), var(--t2), transparent);
-  opacity:.7;
-}
-.project-card:hover{
-  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
-  border-color:rgba(46,230,246,.4);
-  box-shadow:0 28px 70px rgba(0,0,0,.45);
-}
-.project-card::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:5;
-  pointer-events:none;
-  opacity:0;
-  background:radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,.1), transparent 65%);
-  transition:opacity .3s ease;
-}
-.project-card:hover::after{opacity:1}
-.project-card.reveal{transition:opacity .6s ease, translate .6s ease, transform .18s ease-out, border-color .28s ease, box-shadow .28s ease}
-.thumb{
-  position:relative;
-  height:158px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  background:
-    radial-gradient(150px 150px at 25% 20%, var(--t1), transparent 70%),
-    radial-gradient(170px 170px at 80% 88%, var(--t2), transparent 70%),
-    linear-gradient(160deg,#0a1220,#060a12);
-}
-.thumb-img{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  opacity:.9;
-  transform:scale(1.01) translate3d(var(--px,0px), var(--py,0px), 0);
-  transition:transform .3s ease, opacity .3s ease;
-}
-.thumb-img.contain{
-  object-fit:contain;
-  padding:16px;
-  opacity:1;
-  transform:none;
-}
-.project-card:hover .thumb-img.contain{transform:scale(1.03)}
-.thumb.has-image::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(180deg, rgba(4,6,12,.2), rgba(4,6,12,.45) 55%, rgba(7,12,22,.96));
-}
-.project-card:hover .thumb-img{transform:scale(1.06) translate3d(var(--px,0px), var(--py,0px), 0); opacity:1}
-.thumb::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:2;
-  background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size:32px 32px;
-  mask-image:linear-gradient(180deg, transparent, #000 60%);
-  -webkit-mask-image:linear-gradient(180deg, transparent, #000 60%);
-}
-.thumb-num{
-  position:relative;
-  z-index:3;
-  font-family:var(--display);
-  font-size:4.4rem;
-  font-weight:900;
-  letter-spacing:.08em;
-  color:rgba(255,255,255,.18);
-}
-.thumb.has-image .thumb-num{color:rgba(255,255,255,.42); text-shadow:0 4px 24px rgba(0,0,0,.55)}
-.thumb.logo{
-  background:
-    radial-gradient(circle at 50% 46%, rgba(255,255,255,.95), rgba(232,121,249,.45) 38%, rgba(168,85,247,.18) 58%, transparent 74%),
-    linear-gradient(160deg,#0a1220,#060a12);
-}
-.thumb.logo.has-image::before{background:linear-gradient(180deg, rgba(4,6,12,.02), rgba(7,12,22,.72))}
-.thumb.logo .thumb-num{color:rgba(4,6,12,.18); text-shadow:none}
-.thumb-tag{
-  position:absolute;
-  top:15px;
-  left:18px;
-  z-index:3;
-  padding:.32rem .55rem;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:999px;
-  background:rgba(0,0,0,.28);
-  font-family:var(--display);
-  font-size:.5rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.78);
-}
-.project-body{padding:24px}
-.project-body h3{
-  margin:0 0 .5rem;
-  font-family:var(--display);
-  font-size:1.24rem;
-  letter-spacing:.03em;
-}
-.project-body p{margin:0 0 1rem; color:var(--muted); font-size:.98rem}
-.card-link{
-  display:inline-flex;
-  align-items:center;
-  gap:.6rem;
-  margin-top:1.15rem;
-  padding:0;
-  border:0;
-  background:none;
-  color:var(--cyan);
-  font-family:var(--display);
-  font-size:.64rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  cursor:pointer;
-}
-.card-link span{transition:transform .2s ease}
-.card-link:hover span{transform:translateX(4px)}
-.card-link.disabled{
-  color:rgba(255,255,255,.42);
-  cursor:default;
-}
-.project-card.is-private{opacity:.82}
-.private-badge{
-  position:absolute;
-  top:15px;
-  right:18px;
-  z-index:3;
-  padding:.32rem .55rem;
-  border:1px solid rgba(232,121,249,.45);
-  border-radius:999px;
-  background:rgba(10,4,20,.55);
-  font-family:var(--display);
-  font-size:.5rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--magenta);
-}
-.repo-cta{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:.35rem;
-  padding:34px;
-  text-decoration:none;
-  background:
-    radial-gradient(320px 220px at 85% 10%, rgba(46,230,246,.14), transparent 70%),
-    radial-gradient(300px 220px at 10% 95%, rgba(232,121,249,.13), transparent 70%),
-    linear-gradient(160deg, rgba(13,22,40,.9), rgba(7,12,22,.94));
-}
-.repo-cta .thumb-tag{position:static; align-self:flex-start; margin-bottom:.8rem}
-.repo-cta h3{
-  margin:0 0 .5rem;
-  font-family:var(--display);
-  font-size:1.4rem;
-  letter-spacing:.03em;
-}
-.repo-cta p{margin:0; color:var(--muted); font-size:.98rem; max-width:34ch}
-.repo-cta .card-link{margin-top:1.5rem}
 .skills-grid{display:grid; grid-template-columns:400px minmax(0,1fr); gap:26px; align-items:start}
 .skill-list{display:flex; flex-wrap:wrap; gap:10px}
 .skill-chip{
@@ -659,8 +489,8 @@ main,footer,header{position:relative;z-index:1}
 .skill-chip.active{
   border-color:var(--accent);
   color:var(--text);
-  background:rgba(46,230,246,.08);
-  box-shadow:0 0 26px rgba(46,230,246,.1);
+  background:rgba(62,242,255,.08);
+  box-shadow:0 0 26px rgba(62,242,255,.1);
 }
 .skill-pct{
   padding:.08rem .34rem;
@@ -721,7 +551,7 @@ main,footer,header{position:relative;z-index:1}
   font-weight:700;
   letter-spacing:.02em;
   color:var(--accent);
-  text-shadow:0 0 26px rgba(46,230,246,.35);
+  text-shadow:0 0 26px rgba(62,242,255,.35);
 }
 .skill-bar{
   height:10px;
@@ -736,7 +566,7 @@ main,footer,header{position:relative;z-index:1}
   width:0;
   border-radius:inherit;
   background:linear-gradient(90deg, var(--accent), var(--magenta));
-  box-shadow:0 0 18px rgba(46,230,246,.4);
+  box-shadow:0 0 18px rgba(62,242,255,.4);
   transition:width .6s cubic-bezier(.2,.8,.2,1);
 }
 .skill-detail{margin:0; color:var(--muted); font-size:1rem}
@@ -771,7 +601,7 @@ main,footer,header{position:relative;z-index:1}
   font-size:1.5rem;
   font-weight:900;
   letter-spacing:.05em;
-  box-shadow:0 0 34px rgba(46,230,246,.28);
+  box-shadow:0 0 34px rgba(62,242,255,.28);
 }
 .avatar img{width:100%; height:100%; object-fit:cover; display:block}
 .profile-name{
@@ -786,9 +616,9 @@ main,footer,header{position:relative;z-index:1}
   align-items:center;
   gap:.5rem;
   padding:.32rem .6rem;
-  border:1px solid rgba(182,242,74,.3);
+  border:1px solid rgba(124,255,178,.3);
   border-radius:999px;
-  background:rgba(182,242,74,.07);
+  background:rgba(124,255,178,.07);
   font-family:var(--display);
   font-size:.5rem;
   letter-spacing:.16em;
@@ -886,10 +716,10 @@ main,footer,header{position:relative;z-index:1}
   max-height:86vh;
   overflow:auto;
   padding:34px;
-  border:1px solid rgba(46,230,246,.28);
+  border:1px solid rgba(62,242,255,.28);
   border-radius:20px;
   background:linear-gradient(160deg, #0c1626, #060a12);
-  box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 60px rgba(46,230,246,.08);
+  box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 60px rgba(62,242,255,.08);
   transform:translateY(16px) scale(.98);
   transition:transform .28s ease;
 }
@@ -952,24 +782,26 @@ main,footer,header{position:relative;z-index:1}
 .reveal.in{opacity:1; translate:0 0}
 .noscript{margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:10px; color:var(--muted)}
 /* ===== Bubble reef + crystal modal ===== */
-@property --cube-a{syntax:"<color>"; inherits:false; initial-value:#2ee6f6}
-@property --cube-b{syntax:"<color>"; inherits:false; initial-value:#e879f9}
+@property --accent{syntax:"<color>"; inherits:true; initial-value:#3ef2ff}
 
+/* Escenario de agua de la seccion: las burbujas reales nadan por toda la web */
 .bubble-field{
   position:relative;
-  min-height:650px;
+  display:grid;
+  place-items:center;
+  min-height:250px;
   margin-top:8px;
+  padding:44px 32px;
   border:1px solid var(--line);
   border-radius:30px;
   overflow:hidden;
   isolation:isolate;
   background:
-    radial-gradient(620px 340px at 50% 112%, rgba(46,230,246,.14), transparent 70%),
-    radial-gradient(520px 300px at 88% -10%, rgba(232,121,249,.13), transparent 70%),
-    radial-gradient(420px 260px at 4% 4%, rgba(182,242,74,.05), transparent 72%),
-    linear-gradient(180deg, rgba(8,15,28,.74), rgba(4,8,16,.92));
-  box-shadow:inset 0 0 110px rgba(3,6,14,.9), 0 34px 90px rgba(0,0,0,.38);
-  perspective:1100px;
+    radial-gradient(620px 340px at 50% 118%, rgba(62,242,255,.2), transparent 70%),
+    radial-gradient(520px 300px at 88% -10%, rgba(124,255,205,.16), transparent 70%),
+    radial-gradient(420px 260px at 4% 4%, rgba(124,255,178,.07), transparent 72%),
+    linear-gradient(180deg, rgba(6,42,60,.6), rgba(3,22,34,.88));
+  box-shadow:inset 0 0 110px rgba(2,22,36,.9), 0 34px 90px rgba(0,0,0,.35);
 }
 .bubble-field::before{
   content:"";
@@ -978,40 +810,97 @@ main,footer,header{position:relative;z-index:1}
   z-index:0;
   pointer-events:none;
   background-image:
-    linear-gradient(rgba(120,180,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120,180,255,.05) 1px, transparent 1px);
-  background-size:46px 46px;
-  mask-image:radial-gradient(circle at 50% 55%, #000 10%, transparent 78%);
-  -webkit-mask-image:radial-gradient(circle at 50% 55%, #000 10%, transparent 78%);
+    repeating-linear-gradient(100deg, rgba(175,245,255,.07) 0 24px, transparent 24px 76px),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,.1), transparent 65%);
+  animation:causticDrift 18s ease-in-out infinite alternate;
 }
 .bubble-field::after{
   content:"";
   position:absolute;
   left:50%;
-  bottom:-150px;
+  bottom:-160px;
   z-index:0;
-  width:72%;
+  width:74%;
   aspect-ratio:1;
   translate:-50% 0;
   pointer-events:none;
-  background:radial-gradient(circle, rgba(46,230,246,.17), rgba(232,121,249,.09) 46%, transparent 68%);
+  background:radial-gradient(circle, rgba(62,242,255,.22), rgba(124,255,205,.1) 46%, transparent 68%);
   filter:blur(14px);
+}
+.field-hint{
+  position:relative;
+  z-index:2;
+  max-width:58ch;
+  margin:0;
+  text-align:center;
+  color:var(--muted);
+  font-size:1.05rem;
+}
+.field-hint strong{
+  display:block;
+  margin-bottom:.4rem;
+  color:#fff;
+  font-family:var(--display);
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.field-bubbles{position:absolute; inset:0; z-index:1; pointer-events:none}
+.field-bubbles span{
+  position:absolute;
+  bottom:-40px;
+  width:var(--bs,18px);
+  height:var(--bs,18px);
+  border-radius:50%;
+  border:1px solid rgba(214,248,255,.5);
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.8), rgba(255,255,255,.05) 55%, transparent 70%);
+  opacity:.5;
+  animation:fieldRise var(--bd,14s) linear infinite;
+}
+.field-bubbles span:nth-child(1){left:7%; --bs:15px; --bd:12s}
+.field-bubbles span:nth-child(2){left:23%; --bs:26px; --bd:17s; animation-delay:-4s}
+.field-bubbles span:nth-child(3){left:41%; --bs:12px; --bd:10s; animation-delay:-7s}
+.field-bubbles span:nth-child(4){left:58%; --bs:21px; --bd:15s; animation-delay:-2s}
+.field-bubbles span:nth-child(5){left:74%; --bs:14px; --bd:11s; animation-delay:-9s}
+.field-bubbles span:nth-child(6){left:89%; --bs:24px; --bd:19s; animation-delay:-13s}
+@keyframes fieldRise{
+  0%{transform:translate3d(0,0,0) scale(.6); opacity:0}
+  14%{opacity:.55}
+  100%{transform:translate3d(20px,-330px,0) scale(1.2); opacity:0}
+}
+
+/* Capa de burbujas que nadan por toda la pagina */
+.ocean-layer{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate;
 }
 .bubble{
   position:absolute;
-  left:var(--x);
-  top:var(--y);
+  left:0;
+  top:0;
   width:clamp(150px, var(--s), 27vw);
   aspect-ratio:1;
   padding:0;
   border:0;
   background:transparent;
   translate:-50% -50%;
+  transform:translate3d(var(--rx,0px), var(--ry,0px), 0);
   cursor:pointer;
+  pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
-  animation:bubbleFloat var(--dur,8s) ease-in-out var(--delay,0s) infinite alternate;
   will-change:transform;
   z-index:2;
+}
+.bubble-float{
+  display:block;
+  width:100%;
+  height:100%;
+  animation:bubbleFloat var(--dur,8s) ease-in-out var(--delay,0s) infinite alternate;
+  will-change:transform;
 }
 .bubble-shell{
   position:relative;
@@ -1023,15 +912,15 @@ main,footer,header{position:relative;z-index:1}
   border:1px solid rgba(190,240,255,.55);
   background:
     radial-gradient(circle at 31% 25%, rgba(255,255,255,.92) 0 4%, rgba(255,255,255,.3) 10%, transparent 27%),
-    radial-gradient(circle at 72% 76%, rgba(232,121,249,.36), transparent 56%),
-    radial-gradient(circle at 26% 72%, rgba(46,230,246,.34), transparent 58%),
+    radial-gradient(circle at 72% 76%, rgba(124,255,205,.36), transparent 56%),
+    radial-gradient(circle at 26% 72%, rgba(62,242,255,.34), transparent 58%),
     radial-gradient(circle at 50% 45%, rgba(16,30,54,.28), rgba(5,10,20,.7));
   box-shadow:
     inset 0 0 42px rgba(255,255,255,.18),
-    inset 10px -16px 44px rgba(46,230,246,.2),
-    inset -12px 14px 40px rgba(232,121,249,.15),
+    inset 10px -16px 44px rgba(62,242,255,.2),
+    inset -12px 14px 40px rgba(124,255,205,.15),
     0 26px 60px rgba(0,0,0,.48),
-    0 0 46px rgba(46,230,246,.12);
+    0 0 46px rgba(62,242,255,.12);
   backdrop-filter:blur(4px) saturate(150%);
   -webkit-backdrop-filter:blur(4px) saturate(150%);
   transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
@@ -1043,7 +932,7 @@ main,footer,header{position:relative;z-index:1}
   z-index:4;
   border-radius:50%;
   pointer-events:none;
-  background:conic-gradient(from 180deg, rgba(46,230,246,.8), rgba(232,121,249,.75), rgba(182,242,74,.55), rgba(46,230,246,.8));
+  background:conic-gradient(from 180deg, rgba(62,242,255,.8), rgba(124,255,205,.75), rgba(124,255,178,.55), rgba(62,242,255,.8));
   -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   opacity:.65;
@@ -1128,15 +1017,15 @@ main,footer,header{position:relative;z-index:1}
   border-color:rgba(255,255,255,.85);
   box-shadow:
     inset 0 0 54px rgba(255,255,255,.24),
-    inset 12px -18px 50px rgba(46,230,246,.28),
-    inset -14px 16px 46px rgba(232,121,249,.2),
+    inset 12px -18px 50px rgba(62,242,255,.28),
+    inset -14px 16px 46px rgba(124,255,205,.2),
     0 30px 70px rgba(0,0,0,.52),
-    0 0 70px rgba(46,230,246,.28);
+    0 0 70px rgba(62,242,255,.28);
 }
 .bubble:active .bubble-shell{transform:scale(.96)}
 .bubble:focus-visible{outline:none}
 .bubble:focus-visible .bubble-shell{outline:2px solid var(--cyan); outline-offset:6px}
-.bubble.popping{animation-play-state:paused; pointer-events:none}
+.bubble.popping{pointer-events:none}
 .bubble.popping .bubble-shell{
   transform:scale(1.3);
   opacity:0;
@@ -1149,8 +1038,8 @@ main,footer,header{position:relative;z-index:1}
 .bubble.more .bubble-shell{
   background:
     radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 4%, transparent 24%),
-    radial-gradient(circle at 68% 74%, rgba(46,230,246,.34), transparent 58%),
-    radial-gradient(circle at 30% 70%, rgba(232,121,249,.34), transparent 60%),
+    radial-gradient(circle at 68% 74%, rgba(62,242,255,.34), transparent 58%),
+    radial-gradient(circle at 30% 70%, rgba(124,255,205,.34), transparent 60%),
     radial-gradient(circle at 50% 50%, rgba(16,30,54,.4), rgba(5,10,20,.82));
 }
 .bubble.more .bubble-media{
@@ -1166,28 +1055,29 @@ main,footer,header{position:relative;z-index:1}
   width:34%;
   height:34%;
   color:rgba(255,255,255,.92);
-  filter:drop-shadow(0 0 14px rgba(46,230,246,.7));
+  filter:drop-shadow(0 0 14px rgba(62,242,255,.7));
   transform:translateY(-14%);
 }
 .bubble.more .bubble-label{bottom:16%}
 
 .bubble-mini{
   position:absolute;
-  left:var(--x);
-  top:var(--y);
+  left:0;
+  top:0;
   width:var(--s);
   aspect-ratio:1;
   translate:-50% -50%;
   z-index:1;
   border-radius:50%;
-  border:1px solid rgba(170,225,255,.2);
+  border:1px solid rgba(190,240,255,.3);
   background:
-    radial-gradient(circle at 34% 28%, rgba(255,255,255,.35), transparent 42%),
-    radial-gradient(circle at 70% 72%, rgba(232,121,249,.16), transparent 60%);
-  box-shadow:inset 0 0 18px rgba(120,200,255,.12);
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.4), transparent 42%),
+    radial-gradient(circle at 70% 72%, rgba(124,255,205,.18), transparent 60%);
+  box-shadow:inset 0 0 18px rgba(150,235,255,.16);
   opacity:.55;
   pointer-events:none;
-  animation:miniFloat var(--dur,6s) ease-in-out var(--delay,0s) infinite alternate;
+  transform:translate3d(var(--rx,0px), var(--ry,0px), 0);
+  will-change:transform;
 }
 
 @keyframes bubbleFloat{
@@ -1226,7 +1116,7 @@ main,footer,header{position:relative;z-index:1}
   aspect-ratio:1;
   border-radius:50%;
   border:2px solid rgba(220,250,255,.8);
-  box-shadow:0 0 24px rgba(46,230,246,.6);
+  box-shadow:0 0 24px rgba(62,242,255,.6);
   animation:ringExpand .6s ease-out forwards;
 }
 @keyframes shardFly{
@@ -1262,13 +1152,13 @@ main,footer,header{position:relative;z-index:1}
   max-height:90vh;
   overflow:auto;
   padding:32px;
-  border:1px solid rgba(46,230,246,.3);
+  border:1px solid rgba(62,242,255,.3);
   border-radius:30px;
   background:
-    radial-gradient(600px 300px at 12% 0%, rgba(46,230,246,.1), transparent 65%),
-    radial-gradient(500px 320px at 95% 100%, rgba(232,121,249,.1), transparent 65%),
+    radial-gradient(600px 300px at 12% 0%, rgba(62,242,255,.1), transparent 65%),
+    radial-gradient(500px 320px at 95% 100%, rgba(124,255,205,.1), transparent 65%),
     linear-gradient(160deg, rgba(12,22,38,.98), rgba(5,9,18,.99));
-  box-shadow:0 44px 130px rgba(0,0,0,.72), inset 0 0 70px rgba(46,230,246,.05), 0 0 100px rgba(46,230,246,.1);
+  box-shadow:0 44px 130px rgba(0,0,0,.72), inset 0 0 70px rgba(62,242,255,.05), 0 0 100px rgba(62,242,255,.1);
   transform:translateY(20px) scale(.96);
   transition:transform .4s cubic-bezier(.2,.8,.2,1);
 }
@@ -1286,7 +1176,7 @@ main,footer,header{position:relative;z-index:1}
   width:78%;
   aspect-ratio:1;
   border-radius:50%;
-  background:radial-gradient(circle, rgba(46,230,246,.3), rgba(232,121,249,.18) 46%, transparent 70%);
+  background:radial-gradient(circle, rgba(62,242,255,.3), rgba(124,255,205,.18) 46%, transparent 70%);
   filter:blur(14px);
   animation:haloPulse 6s ease-in-out infinite;
 }
@@ -1294,9 +1184,24 @@ main,footer,header{position:relative;z-index:1}
   position:absolute;
   width:min(74%, 290px);
   translate:6% 8%;
-  filter:drop-shadow(0 0 28px rgba(46,230,246,.45)) drop-shadow(0 0 70px rgba(232,121,249,.22));
+  filter:drop-shadow(0 0 28px rgba(62,242,255,.45)) drop-shadow(0 0 70px rgba(124,255,205,.22));
   animation:gemFloat 7s ease-in-out infinite;
 }
+.crystal-gem-img{
+  position:absolute;
+  z-index:1;
+  width:min(62%, 250px);
+  height:min(62%, 250px);
+  translate:7% 9%;
+  object-fit:contain;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .4s ease;
+  filter:drop-shadow(0 0 26px rgba(255,255,255,.5)) drop-shadow(0 0 74px var(--gem, rgba(62,242,255,.55)));
+  animation:gemFloat 7s ease-in-out infinite;
+}
+.crystal-visual.has-gem .crystal-gem-img{opacity:1}
+.crystal-visual.has-gem .crystal-gem{opacity:0}
 .crystal-media{
   position:relative;
   z-index:2;
@@ -1308,7 +1213,7 @@ main,footer,header{position:relative;z-index:1}
   border-radius:24px;
   overflow:hidden;
   background:linear-gradient(160deg,#0a1220,#060a12);
-  box-shadow:0 30px 70px rgba(0,0,0,.6), inset 0 0 34px rgba(255,255,255,.08), 0 0 50px rgba(46,230,246,.16);
+  box-shadow:0 30px 70px rgba(0,0,0,.6), inset 0 0 34px rgba(255,255,255,.08), 0 0 50px rgba(62,242,255,.16);
 }
 .crystal-media img,
 .crystal-media video,
@@ -1381,16 +1286,16 @@ main,footer,header{position:relative;z-index:1}
   .footer-inner{justify-content:center; text-align:center}
 }
 @media (max-width:980px){
-  .bubble-field{min-height:570px}
+  .bubble-field{min-height:210px}
   .crystal-dialog{grid-template-columns:1fr; gap:18px; padding:24px}
   .crystal-visual{min-height:330px}
   .crystal-media{width:70%; max-width:340px}
   .crystal-gem{width:min(62%, 260px); opacity:.75}
 }
 @media (max-width:760px){
-  .bubble-field{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px; min-height:0; padding:34px 16px 42px; perspective:none}
-  .bubble{position:relative; left:auto; top:auto; translate:none; width:min(42vw, 220px); animation:none}
-  .bubble.more{width:min(34vw, 180px)}
+  .bubble-field{min-height:0; padding:34px 16px 42px}
+  .bubble{width:clamp(104px, 34vw, 170px)}
+  .bubble.more{width:clamp(84px, 26vw, 132px)}
   .bubble-mini{display:none}
   .crystal-dialog{padding:20px; border-radius:22px}
   .crystal-visual{min-height:280px}
@@ -1401,13 +1306,14 @@ main,footer,header{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
   .reveal{opacity:1; translate:none}
-  .bubble,.bubble-mini,.crystal-gem,.crystal-halo,.bubble-shell::before{animation:none !important}
+  .bubble-float,.bubble-mini,.hero-bubble,.hero-bubble img,.field-bubbles span,.crystal-gem,.crystal-halo,.bubble-shell::before,body::before,.bubble-field::before{animation:none !important}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar al contenido</a>
 <div class="scanlines" aria-hidden="true"></div>
+<div class="dotted-cursor" id="dottedCursor" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="wrap nav-inner">
@@ -1422,7 +1328,8 @@ main,footer,header{position:relative;z-index:1}
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-right">
-      <span class="nav-status">Nivel <strong id="levelPct">0%</strong></span>
+      <button class="btn btn-ghost nav-sfx" id="sfxToggle" type="button" aria-pressed="false" aria-label="Silenciar sonidos">🔊</button>
+      <span class="nav-status">Profundidad <strong id="levelPct">0%</strong></span>
       <a class="btn btn-ghost nav-cv" id="cvLink" href="#">CV</a>
     </div>
   </div>
@@ -1444,26 +1351,15 @@ main,footer,header{position:relative;z-index:1}
         </div>
         <div class="hero-meta">
           <span id="heroLocation">Ciudad, País</span>
-          <span>Haz clic en el cubo para saltar</span>
+          <span>Las burbujas nadan por toda la página</span>
         </div>
       </div>
       <div class="stage">
         <span class="ring" aria-hidden="true"></span>
         <span class="ring ring-2" aria-hidden="true"></span>
-        <button class="cube-wrap" id="cubeWrap" type="button" aria-label="Saltar con el cubo">
-          <span class="cube-tilt" id="cubeTilt">
-            <span class="cube-bob">
-              <span class="cube" id="cube" aria-hidden="true">
-                <span class="face front"></span>
-                <span class="face back"></span>
-                <span class="face right"></span>
-                <span class="face left"></span>
-                <span class="face top"></span>
-                <span class="face bottom"></span>
-              </span>
-            </span>
-          </span>
-        </button>
+        <div class="hero-bubble" aria-hidden="true">
+          <img src="assets/Decorativos/Burbuja_IO.png" alt="" decoding="async">
+        </div>
         <div class="stage-card">
           <small>Estado</small>
           <strong><span class="dot" aria-hidden="true"></span><span id="stageStatus">Abierto a oportunidades</span></strong>
@@ -1474,19 +1370,24 @@ main,footer,header{position:relative;z-index:1}
   <section class="section" id="proyectos">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker">Nivel 02 · Proyectos</p>
+        <p class="kicker">Zona 02 · Proyectos</p>
         <h2 class="section-title">Burbujas de proyectos</h2>
-        <p class="section-lead">Cada burbuja esconde un proyecto. Revienta una con el clic para abrir su cristal con imagen, vídeo, brief y enlaces.</p>
+        <p class="section-lead">Cada burbuja que nada por la pantalla esconde un proyecto. Revienta una con el clic para abrir su cristal con imagen, vídeo, brief y enlaces.</p>
       </div>
-      <div class="bubble-field reveal" id="bubbleField" role="group" aria-label="Proyectos en burbujas"></div>
+      <div class="bubble-field reveal" id="bubbleField" role="note">
+        <p class="field-hint"><strong>Regla del arrecife:</strong> las burbujas se mueven solas por toda la web y huyen de tu cursor. Cuando quieras ver un proyecto, alcanza una y reviéntala.</p>
+        <div class="field-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section" id="skills">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker">Nivel 03 · Skills</p>
+        <p class="kicker">Zona 03 · Skills</p>
         <h2 class="section-title">Icon kit</h2>
-        <p class="section-lead">Selecciona una tecnología para ver el nivel y lo que has programado con ella. El cubo cambia de skin al instante.</p>
+        <p class="section-lead">Selecciona una tecnología para ver el nivel y lo que has programado con ella. El color del agua de la web cambia al instante.</p>
       </div>
       <div class="skills-grid reveal">
         <div class="skill-list" id="skillList" role="group" aria-label="Tecnologías"></div>
@@ -1501,7 +1402,7 @@ main,footer,header{position:relative;z-index:1}
           </div>
           <div class="skill-bar" aria-hidden="true"><span id="skillBar"></span></div>
           <p class="skill-detail" id="skillDetail">Describe aquí qué sistemas has programado con esta tecnología.</p>
-          <p class="skill-note"><strong>Tip:</strong> el cubo de la portada cambia de color y patrón en tiempo real.</p>
+          <p class="skill-note"><strong>Tip:</strong> el acento de la web cambia de color en tiempo real con la tecnología seleccionada.</p>
         </div>
       </div>
     </div>
@@ -1509,9 +1410,9 @@ main,footer,header{position:relative;z-index:1}
   <section class="section" id="contacto">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker">Nivel 04 · Stats</p>
+        <p class="kicker">Zona 04 · Stats</p>
         <h2 class="section-title">Player profile</h2>
-        <p class="section-lead">Ficha de jugador y canales directos. Descarga el CV, revisa el código o escríbeme.</p>
+        <p class="section-lead">Ficha de jugador y canales directos. Revisa el código, mira el CV o escríbeme.</p>
       </div>
       <div class="contact-grid reveal">
         <div class="profile-card">
@@ -1536,7 +1437,7 @@ main,footer,header{position:relative;z-index:1}
 </main>
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span>Hecho con HTML, CSS y JavaScript · GitHub Pages</span>
+    <span>Sumergido en HTML, CSS y JavaScript · GitHub Pages</span>
     <a href="#inicio">Volver al inicio ↑</a>
   </div>
 </footer>
@@ -1545,16 +1446,17 @@ main,footer,header{position:relative;z-index:1}
     <button class="modal-close crystal-close" id="crystalClose" type="button" aria-label="Cerrar cristal">✕</button>
     <div class="crystal-visual">
       <div class="crystal-halo" aria-hidden="true"></div>
+      <img class="crystal-gem-img" id="crystalGem" src="" alt="" decoding="async" aria-hidden="true">
       <svg class="crystal-gem" viewBox="0 0 220 300" aria-hidden="true"><defs>
-        <linearGradient id="cgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9feff"/><stop offset=".45" stop-color="#2ee6f6"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
-        <linearGradient id="cgB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4ff"/><stop offset=".5" stop-color="#e879f9"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
+        <linearGradient id="cgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9feff"/><stop offset=".45" stop-color="#3ef2ff"/><stop offset="1" stop-color="#0b5f7d"/></linearGradient>
+        <linearGradient id="cgB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fffb"/><stop offset=".5" stop-color="#7cffcd"/><stop offset="1" stop-color="#0b4a6b"/></linearGradient>
         <linearGradient id="cgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#bff7ff" stop-opacity=".2"/></linearGradient>
-        <linearGradient id="cgD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity=".9"/><stop offset="1" stop-color="#f0abfc" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="cgD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity=".9"/><stop offset="1" stop-color="#a8fff0" stop-opacity=".55"/></linearGradient>
         <filter id="cglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <g filter="url(#cglow)" opacity=".5">
-        <polygon points="110,8 186,86 110,124 34,86" fill="#2ee6f6"/>
-        <polygon points="18,120 110,124 110,292" fill="#e879f9"/>
+        <polygon points="110,8 186,86 110,124 34,86" fill="#3ef2ff"/>
+        <polygon points="18,120 110,124 110,292" fill="#7cffcd"/>
       </g>
       <polygon points="110,8 186,86 110,124 34,86" fill="url(#cgA)"/>
       <polygon points="110,8 186,86 110,124" fill="url(#cgC)" opacity=".5"/>
@@ -1563,8 +1465,8 @@ main,footer,header{position:relative;z-index:1}
       <polygon points="186,86 202,120 110,124" fill="url(#cgB)" opacity=".9"/>
       <polygon points="18,120 110,124 110,292" fill="url(#cgA)" opacity=".95"/>
       <polygon points="202,120 110,124 110,292" fill="url(#cgB)" opacity=".95"/>
-      <polygon points="18,120 70,130 110,292" fill="#0e7490" opacity=".5"/>
-      <polygon points="202,120 150,130 110,292" fill="#7e22ce" opacity=".45"/>
+      <polygon points="18,120 70,130 110,292" fill="#0b5f7d" opacity=".5"/>
+      <polygon points="202,120 150,130 110,292" fill="#0b4a6b" opacity=".45"/>
       <polygon points="110,124 150,130 110,292" fill="#ffffff" opacity=".14"/>
       <polygon points="110,124 70,130 110,292" fill="#ffffff" opacity=".1"/>
       <polyline points="110,8 34,86 18,120 110,292 202,120 186,86 110,8" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
@@ -1603,11 +1505,11 @@ const PROFILE = {
   tagline: "Desarrollador de videojuegos 2D en Unity. Construyo gameplay, sistemas y shaders para juegos arcade y de terror psicológico.",
   location: "Peru",
   status: "Abierto a oportunidades",
-  photo: "assets/perfil.jpg",
+  photo: "assets/Imagenes/perfil.jpg",
   initials: "YO",
   tags: ["Unity 6", "C#", "ShaderLab", "HLSL"],
   stats: [
-    { value: "3", label: "Proyectos destacados" },
+    { value: "4", label: "Proyectos destacados" },
     { value: "15", label: "Repos en GitHub" },
     { value: "Unity 6", label: "Motor principal" }
   ],
@@ -1638,7 +1540,8 @@ const PROJECTS = [
     demo: "",
     video: "",
     repo: "https://github.com/Kime-MangaX/Pickman",
-    image: "assets/pickman.jpg",
+    image: "assets/Imagenes/pickman.jpg",
+    crystal: "assets/Decorativos/Cristales/Cristal_Amarillo.png",
     colors: ["#facc15", "#f59e0b"]
   },
   {
@@ -1656,8 +1559,9 @@ const PROJECTS = [
     demo: "",
     video: "",
     repo: "https://github.com/Kime-MangaX/SECTARIO",
-    image: "assets/sectario.jpg",
-    colors: ["#e879f9", "#a855f7"]
+    image: "assets/Imagenes/sectario.jpg",
+    crystal: "assets/Decorativos/Cristales/Cristal_Rojo.png",
+    colors: ["#7cffcd", "#a855f7"]
   },
   {
     title: "SOUNDS",
@@ -1674,8 +1578,9 @@ const PROJECTS = [
     demo: "",
     video: "",
     repo: "https://github.com/Kime-MangaX/SOUNDS",
-    image: "assets/sounds.jpg",
-    colors: ["#b6f24a", "#22c55e"]
+    image: "assets/Imagenes/sounds.jpg",
+    crystal: "assets/Decorativos/Cristales/Cristal_Rosa.png",
+    colors: ["#7cffb2", "#22c55e"]
   },
   {
     title: "Esmeral Quest",
@@ -1690,10 +1595,10 @@ const PROJECTS = [
     ],
     patterns: ["Physics-based", "Component-based", "State Machine"],
     demo: "",
-    video: "assets/Decorativos/Burbuja_IO.png", // usando el nuevo asset como preview visual
     repo: "https://github.com/Kime-MangaX/Esmeral_Quest",
     image: "assets/Imagenes/Esmeral Quest_Portada.png",
-    colors: ["#2ee6f6", "#e879f9"]
+    crystal: "assets/Decorativos/Cristales/Cristal_Verde.png",
+    colors: ["#3ef2ff", "#7cffcd"]
   }
 ];
 
@@ -1703,7 +1608,7 @@ const SKILLS = [
     level: 90,
     category: "Motor",
     detail: "Gameplay 2D, prefabs, físicas, UI, animación y organización de escenas.",
-    color: ["#2ee6f6", "#0ea5e9"]
+    color: ["#3ef2ff", "#0ea5e9"]
   },
   {
     name: "C#",
@@ -1717,14 +1622,14 @@ const SKILLS = [
     level: 72,
     category: "Gráficos",
     detail: "Materiales y efectos 2D personalizados, control de propiedades y variantes para gameplay.",
-    color: ["#e879f9", "#c026d3"]
+    color: ["#7cffcd", "#c026d3"]
   },
   {
     name: "Diseño de juego",
     level: 78,
     category: "Diseño",
     detail: "Sistemas de karma y cordura, bucles arcade, narrativa interactiva y balance de dificultad.",
-    color: ["#b6f24a", "#22c55e"]
+    color: ["#7cffb2", "#22c55e"]
   },
   {
     name: "Git & GitHub",
@@ -1829,50 +1734,179 @@ function renderProfile() {
 
 function renderBubbles() {
   const layouts = [
-    { x: 17, y: 41, s: 250, dur: 8.4, delay: -1.3 },
-    { x: 50, y: 35, s: 312, dur: 10.2, delay: -3.1 },
-    { x: 83, y: 42, s: 250, dur: 9.1, delay: -2.2 }
+    { x: 17, y: 41, s: 226, dur: 8.4, delay: -1.3 },
+    { x: 50, y: 35, s: 284, dur: 10.2, delay: -3.1 },
+    { x: 83, y: 42, s: 226, dur: 9.1, delay: -2.2 },
+    { x: 34, y: 62, s: 244, dur: 9.6, delay: -4.4 }
   ];
   const githubIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.58 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/><path fill="currentColor" d="M12 6v2h2v-2h-2zM4 12h8l-.83-2H7.17L4 12z"/></svg>';
 
-  const field = $("#bubbleField");
-  if (!field) return;
+  let layer = document.getElementById("oceanLayer");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.className = "ocean-layer";
+    layer.id = "oceanLayer";
+    layer.setAttribute("role", "group");
+    layer.setAttribute("aria-label", "Burbujas de proyectos que nadan por la página");
+    const footer = document.querySelector("footer");
+    document.body.insertBefore(layer, footer);
+  }
 
   const minis = [
-    [8, 78, 74, 7.2, -1.1], [31, 11, 44, 6.1, -2.4], [69, 9, 58, 8.3, -3.2],
-    [92, 73, 40, 5.6, -1.7], [46, 89, 52, 7.8, -2.9], [73, 66, 30, 6.8, -0.8]
-  ].map(([x, y, size, dur, delay]) =>
-    '<span class="bubble-mini" aria-hidden="true" style="--x:' + x + '%;--y:' + y + '%;--s:' + size + 'px;--dur:' + dur + 's;--delay:' + delay + 's"></span>'
+    [74, 7.2, -1.1], [44, 6.1, -2.4], [58, 8.3, -3.2],
+    [40, 5.6, -1.7], [52, 7.8, -2.9], [30, 6.8, -0.8]
+  ].map(([size, dur, delay]) =>
+    '<span class="bubble-mini" aria-hidden="true" data-drift style="--s:' + size + 'px;--dur:' + dur + 's;--delay:' + delay + 's"></span>'
   ).join("");
 
   const bubbles = PROJECTS.map((project, index) => {
     const layout = layouts[index] || { x: 50, y: 50, s: 240, dur: 8, delay: 0 };
     const media = project.image ? '<img src="' + project.image + '" alt="" loading="lazy">' : "";
-    return '<button class="bubble" type="button" data-project="' + index + '" aria-label="Reventar la burbuja de ' + project.title + '"' +
-      ' style="--x:' + layout.x + '%;--y:' + layout.y + '%;--s:' + layout.s + 'px;--dur:' + layout.dur + 's;--delay:' + layout.delay + 's">' +
-        '<span class="bubble-shell">' +
-          '<span class="bubble-media">' + media + '</span>' +
-          '<span class="bubble-label"><strong>' + project.title + '</strong><small>' + project.kind + '</small></span>' +
+    return '<button class="bubble" type="button" data-drift data-project="' + index + '" aria-label="Reventar la burbuja de ' + project.title + '"' +
+      ' style="--s:' + layout.s + 'px;--dur:' + layout.dur + 's;--delay:' + layout.delay + 's">' +
+        '<span class="bubble-float">' +
+          '<span class="bubble-shell">' +
+            '<span class="bubble-media">' + media + '</span>' +
+            '<span class="bubble-label"><strong>' + project.title + '</strong><small>' + project.kind + '</small></span>' +
+          '</span>' +
         '</span>' +
       '</button>';
   }).join("");
-  const more = '<a class="bubble more" href="https://github.com/Kime-MangaX" target="_blank" rel="noopener" aria-label="Ver más repositorios en GitHub" style="--x:67%;--y:83%;--s:176px;--dur:7.6s;--delay:-2.7s">' +
-      '<span class="bubble-shell">' +
-        '<span class="bubble-media">' + githubIcon + '</span>' +
-        '<span class="bubble-label"><strong>GitHub</strong><small>15 repos</small></span>' +
+  const more = '<a class="bubble more" data-drift href="https://github.com/Kime-MangaX" target="_blank" rel="noopener" aria-label="Ver más repositorios en GitHub" style="--s:158px;--dur:7.6s;--delay:-2.7s">' +
+      '<span class="bubble-float">' +
+        '<span class="bubble-shell">' +
+          '<span class="bubble-media">' + githubIcon + '</span>' +
+          '<span class="bubble-label"><strong>GitHub</strong><small>15 repos</small></span>' +
+        '</span>' +
       '</span>' +
     '</a>';
 
-  field.innerHTML = minis + bubbles + more;
+  layer.innerHTML = minis + bubbles + more;
 
-  field.querySelectorAll("[data-project]").forEach((bubble) => {
+  layer.querySelectorAll("[data-project]").forEach((bubble) => {
     bubble.addEventListener("click", () => popBubble(bubble, Number(bubble.dataset.project)));
   });
+  setupOcean(layer);
+}
+
+/* Las burbujas nadan solas por toda la pagina y huyen del cursor */
+function setupOcean(layer) {
+  const nodes = Array.from(layer.querySelectorAll("[data-drift]"));
+  if (!nodes.length) return;
+  const pointer = { x: -9999, y: -9999, active: false };
+  const items = [];
+  let raf = 0;
+  let last = 0;
+
+  function measure() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    nodes.forEach((el, i) => {
+      const size = el.offsetWidth || 150;
+      let item = items[i];
+      if (!item) {
+        item = items[i] = { el: el, size: size, x: 0, y: 0, vx: 0, vy: 0, phase: Math.random() * Math.PI * 2, drift: 0.6 + Math.random() * 0.8 };
+        const t = (i + 0.5) / nodes.length;
+        item.x = Math.min(Math.max(t * w, size / 2 + 10), Math.max(size / 2 + 10, w - size / 2 - 10));
+        item.y = h * (0.46 + ((i * 2) % 5) * 0.1 + Math.random() * 0.08);
+        item.vx = (Math.random() - 0.5) * 1.1;
+        item.vy = (Math.random() - 0.5) * 0.8;
+      } else {
+        item.size = size;
+        item.x = Math.min(Math.max(item.x, size / 2), Math.max(size / 2, w - size / 2));
+        item.y = Math.min(Math.max(item.y, size / 2), Math.max(size / 2, h - size / 2));
+      }
+      el.style.setProperty("--rx", item.x.toFixed(1) + "px");
+      el.style.setProperty("--ry", item.y.toFixed(1) + "px");
+    });
+  }
+
+  if (reduceMotion) {
+    measure();
+    window.addEventListener("resize", measure);
+    return;
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+  }, { passive: true });
+
+  function step(now) {
+    raf = window.requestAnimationFrame(step);
+    if (document.hidden || crystalModal.classList.contains("open")) {
+      last = now;
+      return;
+    }
+    const dt = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      item.vx += Math.cos(now * 0.0003 * item.drift + item.phase) * 0.022 * dt;
+      item.vy += Math.sin(now * 0.00037 * item.drift + item.phase * 1.7) * 0.018 * dt;
+      if (pointer.active) {
+        const dx = item.x - pointer.x;
+        const dy = item.y - pointer.y;
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const range = item.size * 0.7 + 90;
+        if (dist < range) {
+          const push = (1 - dist / range) * 0.9 * dt;
+          item.vx += (dx / dist) * push;
+          item.vy += (dy / dist) * push;
+        }
+      }
+      const speed = Math.hypot(item.vx, item.vy);
+      const max = item.el.classList.contains("bubble-mini") ? 1.05 : 1.45;
+      if (speed > max) {
+        item.vx = (item.vx / speed) * max;
+        item.vy = (item.vy / speed) * max;
+      }
+    }
+    /* Las burbujas no se apilan: se empujan entre si */
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i];
+        const c = items[j];
+        const dx = c.x - a.x;
+        const dy = c.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const gap = (a.size + c.size) * 0.54;
+        if (dist >= gap) continue;
+        const push = ((gap - dist) / gap) * 0.32 * dt;
+        const nx = dx / dist;
+        const ny = dy / dist;
+        a.vx -= nx * push;
+        a.vy -= ny * push;
+        c.vx += nx * push;
+        c.vy += ny * push;
+      }
+    }
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      item.x += item.vx * dt;
+      item.y += item.vy * dt;
+      const half = item.size / 2;
+      if (item.x < half) { item.x = half; item.vx = Math.abs(item.vx) * 0.7; }
+      else if (item.x > w - half) { item.x = w - half; item.vx = -Math.abs(item.vx) * 0.7; }
+      if (item.y < half) { item.y = half; item.vy = Math.abs(item.vy) * 0.7; }
+      else if (item.y > h - half) { item.y = h - half; item.vy = -Math.abs(item.vy) * 0.7; }
+      item.el.style.setProperty("--rx", item.x.toFixed(1) + "px");
+      item.el.style.setProperty("--ry", item.y.toFixed(1) + "px");
+    }
+  }
+
+  measure();
+  window.addEventListener("resize", measure);
+  raf = window.requestAnimationFrame(step);
 }
 
 function popBubble(bubble, index) {
   if (!PROJECTS[index] || bubble.dataset.popped === "1" || document.querySelector(".bubble.popping")) return;
   bubble.dataset.popped = "1";
+  playSfx("pop", 0.5);
   const rect = bubble.getBoundingClientRect();
   if (!reduceMotion) spawnBurst(rect, PROJECTS[index].colors);
   bubble.classList.add("popping");
@@ -1919,6 +1953,45 @@ const crystalModal = $("#crystalModal");
 let lastFocused = null;
 let activeBubble = null;
 
+/* Sonidos: pop al reventar la burbuja y cristal al abrirlo */
+const SFX_SRC = {
+  pop: "assets/Sonidos/Pop sound effect.mp3",
+  gem: "assets/Sonidos/Tocar Cristal.mp3"
+};
+let sfxMuted = false;
+try { sfxMuted = window.localStorage.getItem("sfxMuted") === "1"; } catch (err) { sfxMuted = false; }
+
+function playSfx(name, volume) {
+  if (sfxMuted || !SFX_SRC[name]) return;
+  try {
+    const audio = new Audio(SFX_SRC[name]);
+    audio.volume = typeof volume === "number" ? volume : 0.55;
+    const played = audio.play();
+    if (played && typeof played.catch === "function") played.catch(() => {});
+  } catch (err) { /* audio no disponible */ }
+}
+
+function syncSfxButton() {
+  const button = $("#sfxToggle");
+  if (!button) return;
+  button.textContent = sfxMuted ? "🔇" : "🔊";
+  button.setAttribute("aria-pressed", String(sfxMuted));
+  button.setAttribute("aria-label", sfxMuted ? "Activar sonidos" : "Silenciar sonidos");
+  button.classList.toggle("is-off", sfxMuted);
+}
+
+function setupSfx() {
+  syncSfxButton();
+  const button = $("#sfxToggle");
+  if (!button) return;
+  button.addEventListener("click", () => {
+    sfxMuted = !sfxMuted;
+    try { window.localStorage.setItem("sfxMuted", sfxMuted ? "1" : "0"); } catch (err) { /* ignore */ }
+    syncSfxButton();
+    if (!sfxMuted) playSfx("gem", 0.4);
+  });
+}
+
 function mediaMarkup(project) {
   if (project.videoEmbed) {
     return '<iframe src="' + project.videoEmbed + '" title="Vídeo de ' + project.title + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
@@ -1946,6 +2019,21 @@ function openCrystal(index, bubble) {
   media.className = "crystal-media" + (project.imageFit === "contain" ? " contain" : "");
   media.innerHTML = mediaMarkup(project);
 
+  /* Cristal de color asignado al proyecto */
+  const visual = document.querySelector(".crystal-visual");
+  const gemImg = $("#crystalGem");
+  if (visual && gemImg) {
+    if (project.crystal) {
+      gemImg.src = project.crystal;
+      gemImg.alt = "Cristal de " + project.title;
+      visual.classList.add("has-gem");
+    } else {
+      gemImg.removeAttribute("src");
+      visual.classList.remove("has-gem");
+    }
+    visual.style.setProperty("--gem", project.colors[0]);
+  }
+
   const links = [];
   if (project.demo) links.push('<a class="btn btn-primary" href="' + project.demo + '" target="_blank" rel="noopener">Ver demo ↗</a>');
   if (project.repo) links.push('<a class="btn btn-ghost" href="' + project.repo + '" target="_blank" rel="noopener">Código ↗</a>');
@@ -1956,6 +2044,7 @@ function openCrystal(index, bubble) {
   crystalModal.classList.add("open");
   crystalModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked");
+  playSfx("gem", 0.45);
   window.setTimeout(() => {
     if (crystalModal.classList.contains("open")) $("#crystalClose").focus();
   }, 40);
@@ -2037,18 +2126,8 @@ function selectSkill(index) {
   $("#skillBar").style.width = skill.level + "%";
 
   document.documentElement.style.setProperty("--accent", skill.color[0]);
-  const cube = $("#cube");
-  cube.style.setProperty("--cube-a", skill.color[0]);
-  cube.style.setProperty("--cube-b", skill.color[1]);
+  document.documentElement.style.setProperty("--accent-2", skill.color[1]);
 }
-
-const cubeWrap = $("#cubeWrap");
-cubeWrap.addEventListener("click", () => {
-  cubeWrap.classList.remove("jump");
-  void cubeWrap.offsetWidth;
-  cubeWrap.classList.add("jump");
-  window.setTimeout(() => cubeWrap.classList.remove("jump"), 700);
-});
 
 function setupReveal() {
   const items = Array.from(document.querySelectorAll(".reveal"));
@@ -2103,23 +2182,6 @@ function setupScroll() {
   update();
 }
 
-function setupCubeTilt() {
-  if (reduceMotion || !finePointer) return;
-  const stage = $(".stage");
-  const tilt = $("#cubeTilt");
-  if (!stage || !tilt) return;
-  stage.addEventListener("pointermove", (event) => {
-    const rect = stage.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    tilt.style.transform =
-      "rotateX(" + (-y * 18).toFixed(2) + "deg) rotateY(" + (x * 22).toFixed(2) + "deg)";
-  });
-  stage.addEventListener("pointerleave", () => {
-    tilt.style.transform = "";
-  });
-}
-
 function setupCounters() {
   if (reduceMotion || !("IntersectionObserver" in window)) return;
   const numbers = document.querySelectorAll("#statList strong");
@@ -2151,7 +2213,7 @@ function setupParticles() {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const colors = ["46,230,246", "232,121,249"];
+  const colors = ["62,242,255", "124,255,205"];
   const mouse = { x: -9999, y: -9999 };
   let width = 0;
   let height = 0;
@@ -2260,15 +2322,40 @@ function setupRipples() {
   });
 }
 
+function setupDottedCursor() {
+  const layer = $("#dottedCursor");
+  if (!layer) return;
+  const fine = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+  if (!fine) {
+    layer.style.display = "none";
+    return;
+  }
+  let queued = false;
+  let x = 0;
+  let y = 0;
+  window.addEventListener("pointermove", (event) => {
+    x = event.clientX;
+    y = event.clientY;
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      layer.style.setProperty("--mx", x + "px");
+      layer.style.setProperty("--my", y + "px");
+    });
+  }, { passive: true });
+}
+
 renderProfile();
 renderBubbles();
 renderSkills();
 setupReveal();
 setupScroll();
-setupCubeTilt();
 setupCounters();
 setupParticles();
 setupRipples();
+setupSfx();
+setupDottedCursor();
 </script>
 </body>
 </html>
