@@ -4,32 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YOSH · Game Developer</title>
-<meta name="description" content="Portafolio de desarrollo de videojuegos: proyectos, sistemas y contacto.">
-<meta name="theme-color" content="#04060c">
-<meta property="og:title" content="YOSH · Game Developer">
-<meta property="og:description" content="Portafolio de desarrollo de videojuegos: proyectos, sistemas y contacto.">
+<meta name="description" content="Portafolio de desarrollo de videojuegos: burbujas de proyectos, kit de iconos y contacto directo.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="YOSH_HP · Game Developer">
+<meta property="og:description" content="Portafolio de desarrollo de videojuegos: burbujas de proyectos, kit de iconos y contacto directo.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="YOSH_HP">
+<meta property="og:image" content="https://kime-mangax.github.io/assets/Imagenes/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YOSH_HP — Game Developer">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://kime-mangax.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOSH_HP · Game Developer">
+<meta name="twitter:description" content="Portafolio de desarrollo de videojuegos: burbujas de proyectos, kit de iconos y contacto directo.">
+<meta name="twitter:image" content="https://kime-mangax.github.io/assets/Imagenes/og-image.png">
+<meta name="twitter:image:alt" content="YOSH_HP — Game Developer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='%232ee6f6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>#intro{display:none!important}body.intro-lock{overflow:auto!important}#bgfx{display:none}</style></noscript>
 <style>
 :root{
-  --bg:#000000;
-  --bg-2:#02070c;
-  --panel:rgba(0,0,0,.74);
-  --line:rgba(255,255,255,.22);
-  --text:#ffffff;
-  --muted:#b9c4cc;
-  --cyan:#ffffff;
-  --magenta:#cfd9df;
-  --lime:#ffffff;
-  --accent:#ffffff;
+  --bg:#04060c;
+  --bg-2:#0a1022;
+  --panel:rgba(4,6,12,.85);
+  --line:rgba(255,255,255,.18);
+  --text:#e6f7ff;
+  --muted:#8fb3d4;
+  --cyan:#00e5ff;
+  --magenta:#ff00ff;
+  --lime:#33ff99;
+  --accent:#00e5ff;
   --dot:#ffffff;
-  --glow:rgba(255,255,255,.55);
+  --glow:rgba(0,229,255,.6);
+  --bg-glow:rgba(0,229,255,.06);
   --radius:18px;
   --display:'Orbitron',system-ui,sans-serif;
   --body:'Rajdhani',system-ui,sans-serif;
+  /* Escala tipográfica: una sola fuente de verdad para todos los tamaños */
+  --fs-hero:clamp(2.6rem, calc(3vh + 4.6vw), 6.4rem);
+  --fs-section:clamp(1.7rem, calc(2.4vh + 1.4vw), 3.2rem);
+  --fs-lead:clamp(.92rem, 1.7vh, 1.05rem);
+  --fs-body:1.12rem;
+  --fs-role:clamp(.8rem, 1.5vw, 1rem);
+  --fs-kicker:.66rem;
+  --fs-micro:.56rem;
+  --ls-kicker:.3em;
+  --ls-label:.3em;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-snap-type:y mandatory}
@@ -38,8 +63,8 @@ body{
   min-height:100vh;
   background:
     radial-gradient(1100px 620px at 50% -16%, rgba(255,255,255,.055), transparent 60%),
-    radial-gradient(900px 560px at 90% 6%, rgba(255,255,255,.03), transparent 62%),
-    radial-gradient(940px 640px at 4% 40%, rgba(255,255,255,.035), transparent 64%),
+    radial-gradient(1000px 640px at 92% 4%, var(--bg-glow), transparent 64%),
+    radial-gradient(1060px 720px at 2% 48%, var(--bg-glow), transparent 66%),
     #000;
   color:var(--text);
   font-family:var(--body);
@@ -57,7 +82,7 @@ body::before{
   background-image:
     repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 30px, transparent 30px 92px),
     repeating-linear-gradient(-97deg, rgba(255,255,255,.035) 0 22px, transparent 22px 78px),
-    radial-gradient(ellipse 70% 44% at 50% -6%, rgba(255,255,255,.14), transparent 62%);
+    radial-gradient(ellipse 70% 44% at 50% -6%, var(--bg-glow), transparent 62%);
   mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 46%, transparent 88%);
   -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.5) 46%, transparent 88%);
   animation:causticDrift 22s ease-in-out infinite alternate;
@@ -137,6 +162,18 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
   transition:top .2s ease;
 }
 .skip:focus{top:12px}
+/* Texto solo para lectores de pantalla: se queda en el nombre accesible
+   pero no se ve, así el nombre siempre contiene el texto visible */
+.sr-only{
+  position:absolute;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
 .wrap{width:min(1180px, 92vw); margin:0 auto}
 .muted{color:var(--muted)}
 .kicker{
@@ -145,8 +182,8 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
   gap:.8rem;
   margin:0;
   font-family:var(--display);
-  font-size:.66rem;
-  letter-spacing:.3em;
+  font-size:var(--fs-kicker);
+  letter-spacing:var(--ls-kicker);
   text-transform:uppercase;
   color:var(--cyan);
 }
@@ -295,6 +332,21 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
 .nav-cv{padding:.62rem 1rem; font-size:.62rem}
 .nav-sfx{padding:.55rem .72rem; font-size:.85rem; line-height:1; letter-spacing:0}
 .nav-sfx.is-off{opacity:.6; border-style:dotted}
+.nav-lang{
+  display:inline-flex;
+  align-items:center;
+  gap:.3rem;
+  padding:.55rem .7rem;
+  font-family:var(--display);
+  font-size:.6rem;
+  letter-spacing:.14em;
+  line-height:1;
+}
+.lang-opt{opacity:.36; transition:opacity .2s ease, color .2s ease, text-shadow .2s ease}
+.lang-opt.is-on{opacity:1; color:var(--accent); text-shadow:0 0 10px var(--glow)}
+.lang-sep{opacity:.3}
+.nav-lang:hover .lang-opt{opacity:.72}
+.nav-lang:hover .lang-opt.is-on{opacity:1}
 .scroll-track{position:absolute; left:0; bottom:-1px; width:100%; height:2px; background:transparent}
 .scroll-bar{
   height:100%;
@@ -322,7 +374,7 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
   margin:1.1rem 0 .4rem;
   font-family:var(--display);
   font-weight:900;
-  font-size:clamp(2.6rem, calc(3vh + 4.6vw), 6.4rem);
+  font-size:var(--fs-hero);
   line-height:.92;
   letter-spacing:.02em;
   text-transform:uppercase;
@@ -337,16 +389,16 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
 .hero-role{
   margin:.2rem 0 1.1rem;
   font-family:var(--display);
-  font-size:clamp(.8rem, 1.5vw, 1rem);
+  font-size:var(--fs-role);
   font-weight:500;
-  letter-spacing:.3em;
+  letter-spacing:var(--ls-label);
   text-transform:uppercase;
   color:var(--text);
 }
 .hero-tagline{
   max-width:46ch;
   margin:0 0 1.4rem;
-  font-size:1.12rem;
+  font-size:var(--fs-body);
   color:var(--muted);
 }
 .hero-tags{margin-bottom:2rem}
@@ -494,12 +546,12 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
 .section-title{
   margin:.55rem 0 .5rem;
   font-family:var(--display);
-  font-size:clamp(1.7rem, calc(2.4vh + 1.4vw), 3.2rem);
+  font-size:var(--fs-section);
   line-height:1.02;
   letter-spacing:.02em;
   text-transform:uppercase;
 }
-.section-lead{margin:0; color:var(--muted); font-size:clamp(.92rem, 1.7vh, 1.05rem)}
+.section-lead{margin:0; color:var(--muted); font-size:var(--fs-lead)}
 .skills-grid{display:grid; grid-template-columns:400px minmax(0,1fr); gap:clamp(16px, 2.6vh, 26px); align-items:start}
 .skill-list{display:flex; flex-wrap:wrap; gap:10px}
 .skill-chip{
@@ -1493,6 +1545,17 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
 }
 @media (max-width:760px){
   .hero{padding:112px 0 40px}
+  /* En móvil las diapositivas no recortan: el contenido fluye y se lee completo */
+  html{scroll-snap-type:none}
+  .hero, .section{height:auto; min-height:100vh}
+  /* Barra compacta: sin enlaces y con huecos reducidos para que no se corte el CV */
+  .nav-inner{gap:14px; height:60px}
+  .nav-right{gap:9px}
+  .logo{font-size:.82rem; letter-spacing:.16em; gap:8px}
+  .logo-mark{width:10px; height:10px}
+  .nav-lang{padding:.46rem .52rem; font-size:.55rem; gap:.22rem}
+  .nav-sfx{padding:.46rem .55rem; font-size:.78rem}
+  .nav-cv{padding:.5rem .72rem; font-size:.56rem}
   .hero-tagline{font-size:1rem}
   .projects-grid{grid-template-columns:1fr}
   .modal-grid{grid-template-columns:1fr}
@@ -1557,6 +1620,132 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
   .bubble{width:clamp(112px, calc(var(--s) * .78), 21vw)}
   .bubble.more{width:clamp(88px, calc(var(--s) * .78), 17vw)}
 }
+/* ---------- Fondo animado: burbujas de fondo (canvas) ---------- */
+#bgfx{
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+/* ---------- Intro: puerta de entrada a la gaseosa ---------- */
+html.intro-lock, body.intro-lock{overflow:hidden}
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 50% 120%, rgba(0,229,255,.12), transparent 70%),
+    radial-gradient(700px 400px at 80% 10%, rgba(51,255,153,.08), transparent 60%),
+    #04060c;
+  cursor:crosshair;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+.intro.is-out{opacity:0; visibility:hidden}
+.intro-bubbles{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.intro-bub{
+  position:absolute;
+  bottom:-18vh;
+  border-radius:50%;
+  border:1px solid rgba(0,229,255,.35);
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6) 0 8%, rgba(0,229,255,.15) 22%, transparent 50%);
+  box-shadow:inset 0 0 20px rgba(0,229,255,.18), 0 0 14px rgba(51,255,153,.1);
+  animation:introRise linear infinite;
+  opacity:0;
+}
+@keyframes introRise{
+  0%{transform:translate3d(0,0,0) scale(.85); opacity:0}
+  14%{opacity:.55}
+  86%{opacity:.45}
+  100%{transform:translate3d(var(--sw,24px), -140vh, 0) scale(1.08); opacity:0}
+}
+.intro-inner{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  padding:0 24px;
+  animation:introUp .9s .12s ease both;
+}
+.intro-kicker{
+  margin:0 0 1.2rem;
+  font-family:var(--display);
+  font-size:.66rem;
+  letter-spacing:.5em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-shadow:0 0 12px rgba(0,229,255,.35);
+}
+.intro-title{
+  margin:0;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(2.6rem, 10vw, 6.5rem);
+  line-height:1;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:linear-gradient(100deg, #ffffff 8%, var(--cyan) 45%, var(--lime) 94%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 40px rgba(0,229,255,.45));
+  animation:titleShift 8s ease-in-out infinite;
+}
+.intro-sub{
+  margin:.9rem 0 2.6rem;
+  font-family:var(--display);
+  font-size:.64rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-shadow:0 0 10px rgba(0,0,0,.7);
+}
+.intro-shake{
+  margin:0 0 .5rem;
+  font-family:var(--display);
+  font-size:clamp(.85rem, 1.8vw, 1.25rem);
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:#ffffff;
+  text-shadow:0 0 14px rgba(0,229,255,.5), 0 0 28px rgba(0,229,255,.25);
+  animation:shakeText 2.5s ease-in-out infinite alternate;
+}
+@keyframes shakeText{
+  0%{transform:translateX(-2px) translateY(-1px)}
+  50%{transform:translateX(3px) translateY(2px)}
+  100%{transform:translateX(-4px) translateY(-1px)}
+}
+.intro-hint{
+  margin-top:1.2rem;
+  font-family:var(--display);
+  font-size:.58rem;
+  letter-spacing:.38em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  text-shadow:0 0 10px rgba(0,229,255,.3);
+}
+/* Espuma de la gaseosa al agitar */
+.intro-foam{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.35) 0, transparent 45%);
+  transition:opacity .5s ease;
+}
+.intro-foam.active{opacity:1}
+.intro-bubble{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);
+  background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.7) 0, rgba(255,255,255,.15) 35%, transparent 70%);
+  box-shadow:0 0 10px rgba(255,255,255,.4);
+  opacity:0;
+}
+@keyframes introUp{from{opacity:0; transform:translateY(26px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
   .reveal{opacity:1; translate:none}
@@ -1564,20 +1753,42 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
 }
 </style>
 </head>
-<body>
+<body class="intro-lock">
 <a class="skip" href="#inicio">Saltar al contenido</a>
+<div class="intro" id="intro"><!-- control: agitar el mouse para abrir la gaseosa -->
+  <div class="intro-bubbles" aria-hidden="true">
+    <span class="intro-bub" style="left:6%; --sw:-34px; width:44px; height:44px; animation-duration:12s; animation-delay:-3s"></span>
+    <span class="intro-bub" style="left:17%; --sw:26px; width:22px; height:22px; animation-duration:9s; animation-delay:-6s"></span>
+    <span class="intro-bub" style="left:29%; --sw:-18px; width:64px; height:64px; animation-duration:15s; animation-delay:-9s"></span>
+    <span class="intro-bub" style="left:41%; --sw:34px; width:30px; height:30px; animation-duration:10.5s; animation-delay:-2s"></span>
+    <span class="intro-bub" style="left:53%; --sw:-26px; width:52px; height:52px; animation-duration:13.5s; animation-delay:-7s"></span>
+    <span class="intro-bub" style="left:64%; --sw:20px; width:18px; height:18px; animation-duration:8.5s; animation-delay:-4.5s"></span>
+    <span class="intro-bub" style="left:74%; --sw:-38px; width:70px; height:70px; animation-duration:16s; animation-delay:-11s"></span>
+    <span class="intro-bub" style="left:85%; --sw:28px; width:34px; height:34px; animation-duration:11s; animation-delay:-1.5s"></span>
+    <span class="intro-bub" style="left:93%; --sw:-22px; width:26px; height:26px; animation-duration:9.5s; animation-delay:-5.5s"></span>
+  </div>
+  <div class="intro-inner">
+    <p class="intro-kicker">REFRESCO 01 · GAME DEVELOPER</p>
+    <p class="intro-title">YOSH_HP</p>
+    <p class="intro-sub">Portafolio burbujeante · 2026</p>
+    <p class="intro-shake">AGITA EL RATÓN<br>PARA ABRIR LA GASEOSA</p>
+    <p class="intro-hint" id="introShakeHint">¡Agítalo fuerte!</p>
+    <div id="introFoam" class="intro-foam" aria-hidden="true"></div>
+  </div>
+</div>
+<canvas id="bgfx" aria-hidden="true"></canvas>
 <div class="scanlines" aria-hidden="true"></div>
 <nav class="slide-rail" id="slideRail" aria-label="Cambiar de zona">
   <button class="rail-bubble" type="button" data-goto="#inicio" data-zone="#inicio" aria-label="Ir a la zona 01, Inicio"><span>01</span></button>
   <button class="rail-bubble" type="button" data-goto="#proyectos" data-zone="#proyectos" aria-label="Ir a la zona 02, Proyectos"><span>02</span></button>
   <button class="rail-bubble" type="button" data-goto="#skills" data-zone="#skills" aria-label="Ir a la zona 03, Skills"><span>03</span></button>
-  <button class="rail-bubble" type="button" data-goto="#contacto" data-zone="#contacto" aria-label="Ir a la zona 04, Stats"><span>04</span></button>
+  <button class="rail-bubble" type="button" data-goto="#contacto" data-zone="#contacto" aria-label="Ir a la zona 04, Perfil"><span>04</span></button>
 </nav>
 <div class="dotted-cursor" id="dottedCursor" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="logo" href="#inicio" aria-label="Inicio">
+    <a class="logo" href="#inicio">
       <span class="logo-mark" aria-hidden="true"></span>
       <span id="brandName">YOSH</span>
     </a>
@@ -1588,6 +1799,10 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-right">
+      <button class="btn btn-ghost nav-lang" id="langToggle" type="button" aria-haspopup="true">
+        <span class="sr-only">Cambiar idioma a inglés</span>
+        <span class="lang-opt is-on" data-lang="es">ES</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang="en">EN</span>
+      </button>
       <button class="btn btn-ghost nav-sfx" id="sfxToggle" type="button" aria-pressed="false" aria-label="Silenciar sonidos">🔊</button>
       <span class="nav-status">Profundidad <strong id="levelPct">0%</strong></span>
       <a class="btn btn-ghost nav-cv" id="cvLink" href="#">CV</a>
@@ -1637,7 +1852,7 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
         <h2 class="section-title">Burbujas de proyectos</h2>
         <p class="section-lead">Cada burbuja que nada por la pantalla esconde un proyecto. Revienta una con el clic para abrir su cristal con imagen, vídeo, brief y enlaces.</p>
       </div>
-      <div class="bubble-field reveal" id="bubbleField" aria-label="Arrecife de burbujas">
+      <div class="bubble-field reveal" id="bubbleField" role="group" aria-label="Arrecife de burbujas">
         <p class="field-hint" data-avoid><strong>Regla del arrecife:</strong> las burbujas se mueven solas por toda la web y huyen de tu cursor. Cuando quieras ver un proyecto, alcanza una y reviéntala.</p>
         <button class="nav-bubble" type="button" data-goto="#skills" data-avoid aria-label="Ir a la zona de Skills">
           <span><strong>Zona 03</strong>Skills ↓</span>
@@ -1652,7 +1867,7 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
     <div class="wrap">
       <div class="section-head reveal" data-avoid>
         <p class="kicker">Zona 03 · Skills</p>
-        <h2 class="section-title">Icon kit</h2>
+        <h2 class="section-title">Kit de iconos</h2>
         <p class="section-lead">Selecciona una tecnología para ver el nivel y lo que has programado con ella. El color del agua de la web cambia al instante.</p>
       </div>
       <div class="skills-grid reveal" data-avoid>
@@ -1672,8 +1887,8 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
         </div>
       </div>
       <div class="nav-bubble-row reveal" data-avoid>
-        <button class="nav-bubble" type="button" data-goto="#contacto" data-avoid aria-label="Ir a la zona de Stats">
-          <span><strong>Zona 04</strong>Stats ↓</span>
+        <button class="nav-bubble" type="button" data-goto="#contacto" data-avoid aria-label="Ir a la zona de Perfil">
+          <span><strong>Zona 04</strong>Perfil ↓</span>
         </button>
       </div>
     </div>
@@ -1681,8 +1896,8 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
   <section class="section" id="contacto">
     <div class="wrap">
       <div class="section-head reveal" data-avoid>
-        <p class="kicker">Zona 04 · Stats</p>
-        <h2 class="section-title">Player profile</h2>
+        <p class="kicker">Zona 04 · Perfil</p>
+        <h2 class="section-title">Perfil de jugador</h2>
         <p class="section-lead">Ficha de jugador y canales directos. Revisa el código, mira el CV o escríbeme.</p>
       </div>
       <div class="contact-grid reveal" data-avoid>
@@ -1703,7 +1918,7 @@ main .wrap a, main .wrap button, footer .wrap a, footer .wrap button{pointer-eve
           <div class="channel-list" id="channelList"></div>
         </div>
       </div>
-      <div class="zone-bubbles reveal" data-avoid role="group" aria-label="Burbujas de la zona de Stats">
+      <div class="zone-bubbles reveal" data-avoid role="group" aria-label="Burbujas de la zona de Perfil">
         <button class="press-bubble" type="button" aria-label="Presionar burbuja" style="--dur:7s; --delay:-1s"></button>
         <button class="press-bubble" type="button" aria-label="Presionar burbuja" style="--dur:8.4s; --delay:-3s"></button>
         <button class="press-bubble" type="button" aria-label="Presionar burbuja" style="--dur:6.4s; --delay:-4.5s"></button>
@@ -1932,6 +2147,258 @@ const $ = (selector, root) => (root || document).querySelector(selector);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 
+/* ===================== i18n ES / EN =====================
+   El español vive en el propio HTML y en los datos (PROFILE/PROJECTS/SKILLS).
+   Aquí está el diccionario: la CLAVE es la cadena exacta en español.
+   Si cambias un texto en español, añade su traducción en I18N_EN. */
+let LANG = "es";
+try { LANG = localStorage.getItem("yosh-lang") === "en" ? "en" : "es"; } catch (e) { LANG = "es"; }
+
+const I18N_EN = {};
+const I18N_ATTRS = ["aria-label", "title", "placeholder", "alt"];
+const I18N_META = {
+  "meta[name=\"description\"]": "Game development portfolio: project bubbles, icon kit and direct contact."
+};
+
+/* Normaliza espacios para que \n e indentación del HTML no rompan la clave */
+function i18nKey(s) { return String(s).replace(/\s+/g, " ").trim(); }
+
+function i18nText(node) {
+  const raw = node.data;
+  const key = i18nKey(raw);
+  if (!key) return;
+  /* Si el nodo cambió de texto (re-render en español), actualiza la referencia */
+  if (!node.__es) node.__es = key;
+  else if (key !== node.__es && key !== node.__en) node.__es = key;
+  const en = I18N_EN[node.__es];
+  node.__en = en || node.__es;
+  const next = LANG === "en" ? node.__en : node.__es;
+  if (next === key) return;
+  node.data = raw.replace(key, () => next);
+}
+
+function i18nAttr(el, attr) {
+  const raw = el.getAttribute(attr);
+  if (!raw) return;
+  const key = i18nKey(raw);
+  if (!el.__i18n) el.__i18n = {};
+  const store = el.__i18n;
+  if (!store[attr]) store[attr] = key;
+  else if (key !== store[attr] && key !== store[attr + "__en"]) store[attr] = key;
+  const en = I18N_EN[store[attr]];
+  store[attr + "__en"] = en || store[attr];
+  const next = LANG === "en" ? store[attr + "__en"] : store[attr];
+  if (next !== raw) el.setAttribute(attr, next);
+}
+
+function applyStaticLang() {
+  if (!document.body) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) i18nText(node);
+  const all = document.body.querySelectorAll("*");
+  for (let i = 0; i < all.length; i++) {
+    const el = all[i];
+    for (let a = 0; a < I18N_ATTRS.length; a++) {
+      const attr = I18N_ATTRS[a];
+      if (el.hasAttribute(attr)) i18nAttr(el, attr);
+    }
+  }
+  Object.keys(I18N_META).forEach((sel) => {
+    const meta = document.querySelector(sel);
+    if (!meta) return;
+    if (!meta.__es) meta.__es = meta.getAttribute("content") || "";
+    meta.setAttribute("content", LANG === "en" ? I18N_META[sel] : meta.__es);
+  });
+  document.documentElement.lang = LANG;
+}
+
+function setLang(lang) {
+  LANG = lang === "en" ? "en" : "es";
+  try { localStorage.setItem("yosh-lang", LANG); } catch (e) { /* sin storage */ }
+  document.querySelectorAll("#langToggle .lang-opt").forEach((opt) => {
+    opt.classList.toggle("is-on", opt.dataset.lang === LANG);
+  });
+  applyStaticLang();
+}
+
+function setupLang() {
+  const btn = $("#langToggle");
+  if (btn) {
+    btn.addEventListener("click", () => setLang(LANG === "en" ? "es" : "en"));
+  }
+  applyStaticLang();
+}
+
+/* ---------- Diccionario: ES -> EN ---------- */
+Object.assign(I18N_EN, {
+  /* Intro */
+  "Portafolio sumergido · 2026": "Submerged portfolio · 2026",
+  "Entrar al océano": "Enter the ocean",
+  "clic o enter": "click or enter",
+  "Entrar al portafolio": "Enter the portfolio",
+  /* Etiquetas ocultas (sr-only) que encabezan el nombre accesible */
+  "Reventar la burbuja de": "Pop the bubble of",
+  /* Rail de diapositivas */
+  "Cambiar de zona": "Change zone",
+  "Ir a la zona 01, Inicio": "Go to zone 01, Home",
+  "Ir a la zona 02, Proyectos": "Go to zone 02, Projects",
+  "Ir a la zona 03, Skills": "Go to zone 03, Skills",
+  "Ir a la zona 04, Perfil": "Go to zone 04, Profile",
+  /* Navegación */
+  "Inicio": "Home",
+  "Secciones del portafolio": "Portfolio sections",
+  "Proyectos": "Projects",
+  "Contacto": "Contact",
+  "Cambiar idioma a inglés": "Switch language to Spanish",
+  "Silenciar sonidos": "Mute sounds",
+  "Profundidad": "Depth",
+  "Saltar al contenido": "Skip to content",
+  "Activa JavaScript para ver las burbujas de proyectos y el panel de habilidades.":
+    "Enable JavaScript to see the project bubbles and the skills panel.",
+  /* Hero */
+  "Las burbujas nadan por toda la página": "Bubbles swim across the whole page",
+  "Ver proyectos": "View projects",
+  "CV y contacto": "CV & contact",
+  "Estado": "Status",
+  "Saltar al arrecife de burbujas": "Jump to the bubble reef",
+  "Desarrollador de videojuegos 2D en Unity. Construyo gameplay, sistemas y shaders para juegos arcade y de terror psicológico.":
+    "2D game developer in Unity. I build gameplay, systems and shaders for arcade and psychological horror games.",
+  "Abierto a oportunidades": "Open to opportunities",
+  "Avatar de YOSH_HP": "YOSH_HP avatar",
+  "Proyectos destacados": "Featured projects",
+  "Repos en GitHub": "GitHub repos",
+  "Motor principal": "Main engine"
+});
+
+Object.assign(I18N_EN, {
+  /* Zona 02 · Proyectos */
+  "Zona 02 · Proyectos": "Zone 02 · Projects",
+  "Burbujas de proyectos": "Project bubbles",
+  "Cada burbuja que nada por la pantalla esconde un proyecto. Revienta una con el clic para abrir su cristal con imagen, vídeo, brief y enlaces.":
+    "Every bubble swimming across the screen hides a project. Pop one with a click to open its crystal with image, video, brief and links.",
+  "Regla del arrecife:": "Reef rule:",
+  "las burbujas se mueven solas por toda la web y huyen de tu cursor. Cuando quieras ver un proyecto, alcanza una y reviéntala.":
+    "bubbles move on their own across the whole site and flee from your cursor. When you want to see a project, catch one and pop it.",
+  "Arrecife de burbujas": "Bubble reef",
+  "Ir a la zona de Skills": "Go to the Skills zone",
+  "Zona 03": "Zone 03",
+  /* Zona 03 · Skills */
+  "Zona 03 · Skills": "Zone 03 · Skills",
+  "Kit de iconos": "Icon kit",
+  "Selecciona una tecnología para ver el nivel y lo que has programado con ella. El color del agua de la web cambia al instante.":
+    "Pick a technology to see your level and what you have built with it. The water colour of the site changes instantly.",
+  "Tecnologías": "Technologies",
+  "Skin equipada": "Equipped skin",
+  "el acento de la web cambia de color en tiempo real con la tecnología seleccionada.":
+    "the accent colour of the site changes in real time with the selected technology.",
+  "Ir a la zona de Perfil": "Go to the Profile zone",
+  "Ir a la zona de Stats": "Go to the Profile zone",
+  "Zona 04": "Zone 04",
+  "Perfil ↓": "Profile ↓",
+  /* Zona 04 · Perfil */
+  "Zona 04 · Perfil": "Zone 04 · Profile",
+  "Perfil de jugador": "Player profile",
+  "Ficha de jugador y canales directos. Revisa el código, mira el CV o escríbeme.":
+    "Player card and direct channels. Check the code, read the CV or write to me.",
+  "Canales": "Channels",
+  "Hablemos": "Let's talk",
+  "Burbujas de la zona de Stats": "Bubbles in the Profile zone",
+  "Burbujas de la zona de Perfil": "Bubbles in the Profile zone",
+  "Presionar burbuja": "Press bubble",
+  /* Pie */
+  "Sumergido en HTML, CSS y JavaScript · GitHub Pages": "Submerged in HTML, CSS and JavaScript · GitHub Pages",
+  "Volver al inicio ↑": "Back to top ↑",
+  /* Cristal (modal) */
+  "Cerrar cristal": "Close crystal",
+  "Brief técnico": "Technical brief",
+  "Patrones aplicados": "Applied patterns",
+  "Proyecto 01 · Arcade 2D · 2025 – 2026": "Project 01 · Arcade 2D · 2025 – 2026",
+  "Proyecto 02 · Novela visual interactiva · 2026": "Project 02 · Interactive visual novel · 2026",
+  "Proyecto 03 · Terror psicológico 2D · 2026": "Project 03 · 2D psychological horror · 2026",
+  "Proyecto 04 · Aventura 2D · 2026": "Project 04 · 2D adventure · 2026",
+  "Ver demo ↗": "Play demo ↗",
+  "Código ↗": "Code ↗",
+  "Enlaces pendientes.": "Links pending.",
+  "Ver más repositorios en GitHub": "See more repositories on GitHub"
+});
+
+Object.assign(I18N_EN, {
+  /* Proyectos: kind, descripción, brief y textos generados */
+  "Arcade 2D": "Arcade 2D",
+  "Novela visual interactiva": "Interactive visual novel",
+  "Terror psicológico 2D": "2D psychological horror",
+  "Aventura 2D": "2D adventure",
+  "IA generativa": "Generative AI",
+  "Prompt de sistema": "System prompt",
+  "UI reactiva": "Reactive UI",
+  "Shooter arcade inspirado en Pac-Man: esquiva fantasmas, dispara y sobrevive el mayor tiempo posible.":
+    "Arcade shooter inspired by Pac-Man: dodge ghosts, shoot and survive as long as you can.",
+  "Movimiento y disparo del jugador con proyectiles configurables y controles por teclado o mando.":
+    "Player movement and shooting with configurable projectiles and keyboard or gamepad controls.",
+  "Enemigos con seguimiento, vida y volteo de sprite; spawner por oleadas con frecuencia ajustable desde el Inspector.":
+    "Enemies with tracking, health and sprite flipping; wave spawner with frequency adjustable from the Inspector.",
+  "Pipeline 2D con ShaderLab/HLSL y un GameManager que controla la distancia recorrida y el estado de la partida.":
+    "2D pipeline with ShaderLab/HLSL and a GameManager that tracks distance travelled and match state.",
+  "Novela visual en Ren'Py sobre Luzbel y Miguel, con una entidad que irrumpe en la historia y responde a lo que le escribas mediante IA.":
+    "Ren'Py visual novel about Luzbel and Miguel, with an entity that breaks into the story and replies to whatever you write using AI.",
+  "Prototipo de novela visual en Ren'Py con sistema de diálogos, menús y recursos de interfaz personalizados, incluida una variante tipo teléfono.":
+    "Ren'Py visual novel prototype with a dialogue system, menus and custom UI assets, including a phone-style variant.",
+  "Personaje conectado a la API de Google Gemini: el jugador escribe libremente y la IA responde manteniendo el rol, con memoria de la conversación, indicador de escritura y peticiones en segundo plano.":
+    "Character connected to the Google Gemini API: the player writes freely and the AI replies in character, with conversation memory, typing indicator and background requests.",
+  "Encuentros aleatorios condicionados por la conexión a internet, sistema para nombrar a la entidad y final secreto al adivinar su nombre verdadero.":
+    "Random encounters gated on internet connection, a system to name the entity and a secret ending when you guess its true name.",
+  "Plataformas 2D donde tus decisiones alimentan el karma y la cordura, alterando alucinaciones, diálogos y el final.":
+    "2D platformer where your choices feed karma and sanity, changing hallucinations, dialogue and the ending.",
+  "Sistema de karma con decisiones buenas, neutras y malas que modifican el estado del jugador mediante eventos.":
+    "Karma system with good, neutral and bad choices that change the player state through events.",
+  "Cordura dinámica con alucinaciones graduales, daño, game over y una UI que reacciona a cada cambio.":
+    "Dynamic sanity with gradual hallucinations, damage, game over and a UI that reacts to every change.",
+  "Diálogos con retratos y elecciones, controlador con doble salto y dash, trampas, enemigos y parallax en tres mapas más la escena de derrota.":
+    "Dialogue with portraits and choices, a controller with double jump and dash, traps, enemies and parallax across three maps plus the defeat scene.",
+  "Juego de plataformas 2D donde exploras un mundo mágico, recoges cristales y resuelves puzzles ambientales con mecánicas de gravedad invertida.":
+    "2D platformer where you explore a magical world, collect crystals and solve environmental puzzles with inverted-gravity mechanics.",
+  "Sistema de movimiento con gravedad invertida, permitiendo al jugador caminar en tetas y techos.":
+    "Movement system with inverted gravity, letting the player walk on walls and ceilings.",
+  "Recolección de cristales de colores que otorgan habilidades temporales (velocidad, salto alto, visibilidad).":
+    "Collection of coloured crystals that grant temporary abilities (speed, high jump, visibility).",
+  "Puzzles ambientales basados en física y presión de áreas, con boss final de luz.":
+    "Environmental puzzles based on physics and area pressure, with a final light boss.",
+  "Reventar la burbuja de Pickman": "Pop Pickman's bubble",
+  "Reventar la burbuja de SECTARIO": "Pop SECTARIO's bubble",
+  "Reventar la burbuja de SOUNDS": "Pop SOUNDS's bubble",
+  "Reventar la burbuja de Esmeral Quest": "Pop Esmeral Quest's bubble",
+  "Portada de Pickman": "Pickman cover",
+  "Portada de SECTARIO": "SECTARIO cover",
+  "Portada de SOUNDS": "SOUNDS cover",
+  "Portada de Esmeral Quest": "Esmeral Quest cover",
+  "Cristal de Pickman": "Pickman crystal",
+  "Cristal de SECTARIO": "SECTARIO crystal",
+  "Cristal de SOUNDS": "SOUNDS crystal",
+  "Cristal de Esmeral Quest": "Esmeral Quest crystal"
+});
+
+Object.assign(I18N_EN, {
+  /* Skills */
+  "Motor": "Engine",
+  "Lenguaje": "Language",
+  "Gráficos": "Graphics",
+  "Diseño": "Design",
+  "Herramientas": "Tools",
+  "Gameplay 2D, prefabs, físicas, UI, animación y organización de escenas.":
+    "2D gameplay, prefabs, physics, UI, animation and scene organisation.",
+  "Eventos y Action, ScriptableObjects, máquinas de estado y arquitectura de sistemas de juego.":
+    "Events and Action, ScriptableObjects, state machines and game system architecture.",
+  "Materiales y efectos 2D personalizados, control de propiedades y variantes para gameplay.":
+    "Custom 2D materials and effects, property control and gameplay variants.",
+  "Sistemas de karma y cordura, bucles arcade, narrativa interactiva y balance de dificultad.":
+    "Karma and sanity systems, arcade loops, interactive narrative and difficulty balance.",
+  "Control de versiones, repositorios remotos y publicación de proyectos en GitHub.":
+    "Version control, remote repositories and publishing projects on GitHub.",
+  "Modelado básico, exportación de assets y prototipado rápido de escenarios.":
+    "Basic modelling, asset export and rapid level prototyping."
+});
+
 function renderProfile() {
   const displayName = PROFILE.fullName || PROFILE.name;
   document.title = displayName + " · " + PROFILE.role;
@@ -2011,6 +2478,7 @@ function renderProfile() {
       $("#cvLink").rel = "noopener";
     }
   }
+  applyStaticLang();
 }
 
 function renderBubbles() {
@@ -2026,7 +2494,7 @@ function renderBubbles() {
     layer = document.createElement("div");
     layer.className = "ocean-layer";
     layer.id = "oceanLayer";
-    layer.setAttribute("role", "group");
+    layer.setAttribute("role", "region");
     layer.setAttribute("aria-label", "Burbujas de proyectos que nadan por la página");
     const footer = document.querySelector("footer");
     document.body.insertBefore(layer, footer);
@@ -2044,21 +2512,23 @@ function renderBubbles() {
     const art = project.logo || project.image || "";
     const media = art ? '<img src="' + art + '" alt="" loading="lazy">' : "";
     const mediaClass = project.logo ? "bubble-media is-logo" : "bubble-media";
-    return '<button class="bubble" type="button" data-drift data-project="' + index + '" aria-label="Reventar la burbuja de ' + project.title + '"' +
+    return '<button class="bubble" type="button" data-drift data-project="' + index + '"' +
       ' style="--s:' + layout.s + 'px;--dur:' + layout.dur + 's;--delay:' + layout.delay + 's">' +
+        '<span class="sr-only">Reventar la burbuja de </span>' +
         '<span class="bubble-float">' +
           '<span class="bubble-shell">' +
             '<span class="' + mediaClass + '">' + media + '</span>' +
-            '<span class="bubble-label"><strong>' + project.title + '</strong><small>' + project.kind + '</small></span>' +
+            '<span class="bubble-label"><strong>' + project.title + '</strong> <small>' + project.kind + '</small></span>' +
           '</span>' +
         '</span>' +
       '</button>';
   }).join("");
-  const more = '<a class="bubble more" data-drift href="https://github.com/Kime-MangaX" target="_blank" rel="noopener" aria-label="Ver más repositorios en GitHub" style="--s:158px;--dur:7.6s;--delay:-2.7s">' +
+  const more = '<a class="bubble more" data-drift href="https://github.com/Kime-MangaX" target="_blank" rel="noopener" style="--s:158px;--dur:7.6s;--delay:-2.7s">' +
+      '<span class="sr-only">Ver más repositorios en GitHub </span>' +
       '<span class="bubble-float">' +
         '<span class="bubble-shell">' +
           '<span class="bubble-media photo"><img src="assets/Imagenes/perfil.jpg" alt="" loading="lazy"></span>' +
-          '<span class="bubble-label"><strong>GitHub</strong><small>15 repos</small></span>' +
+          '<span class="bubble-label"><strong>GitHub</strong> <small>15 repos</small></span>' +
         '</span>' +
       '</span>' +
     '</a>';
@@ -2071,6 +2541,7 @@ function renderBubbles() {
   const github = layer.querySelector(".bubble.more");
   if (github) github.addEventListener("click", () => setAccent("#ffffff"));
   setupOcean(layer);
+  applyStaticLang();
 }
 
 /* Las burbujas nadan solas por toda la pagina y huyen del cursor */
@@ -2138,7 +2609,7 @@ function setupOcean(layer) {
 
   function step(now) {
     raf = window.requestAnimationFrame(step);
-    if (document.hidden || crystalModal.classList.contains("open")) {
+    if (document.hidden || crystalModal.classList.contains("open") || document.body.classList.contains("intro-lock")) {
       last = now;
       return;
     }
@@ -2354,6 +2825,7 @@ function setAccent(hex) {
   root.style.setProperty("--accent", hex);
   root.style.setProperty("--dot", hex);
   root.style.setProperty("--glow", hexAlpha(hex, 0.55));
+  root.style.setProperty("--bg-glow", hexAlpha(hex, 0.14));
   root.style.setProperty("--text", hex);
   root.style.setProperty("--muted", hexAlpha(hex, 0.82));
   root.style.setProperty("--line", hexAlpha(hex, 0.26));
@@ -2490,6 +2962,7 @@ function openCrystal(index, bubble) {
   crystalModal.classList.add("open");
   crystalModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked");
+  applyStaticLang();
   playSfx("gem", 0.45);
   window.setTimeout(() => {
     if (crystalModal.classList.contains("open")) $("#crystalClose").focus();
@@ -2570,6 +3043,7 @@ function selectSkill(index) {
   $("#skillLevel").textContent = skill.level + "%";
   $("#skillDetail").textContent = skill.detail;
   $("#skillBar").style.width = skill.level + "%";
+  applyStaticLang();
 
   setAccent(skill.color[0]);
 }
@@ -2795,14 +3269,26 @@ function setupDottedCursor() {
    ventana, se escala hacia abajo sin mover el layout (sigue midiendo 100vh). */
 function fitSlides() {
   const vh = document.documentElement.clientHeight;
+  /* En móvil el contenido fluye (height:auto), así que no hay nada que encoger:
+     forzar escala solo rompería la lectura. */
+  const flowing = window.matchMedia("(max-width:760px)").matches;
   document.querySelectorAll(".hero, .section").forEach((section) => {
     const inner = section.querySelector(".wrap");
     if (!inner) return;
+    if (flowing) {
+      inner.style.transform = "";
+      section.style.setProperty("--fit", "1");
+      return;
+    }
     inner.style.transform = "none";
     const style = window.getComputedStyle(section);
     const padT = parseFloat(style.paddingTop) || 0;
     const padB = parseFloat(style.paddingBottom) || 0;
-    const natural = inner.offsetHeight;
+    /* El flex del contenedor comprime .wrap: medimos con el shrink apagado
+       para obtener la altura REAL del contenido y no la ya recortada. */
+    inner.style.flexShrink = "0";
+    const natural = Math.max(inner.offsetHeight, inner.scrollHeight);
+    inner.style.flexShrink = "";
     const avail = vh - padT - padB - 4;
     const scale = natural > 0 && avail > 0 ? Math.min(1, avail / natural) : 1;
     inner.style.transformOrigin = "center center";
@@ -2817,10 +3303,251 @@ function scheduleFit() {
   fitTimer = window.setTimeout(fitSlides, 120);
 }
 
+/* ---------- Intro: puerta de entrada a la gaseosa ---------- */
+function setupIntro() {
+  const intro = $("#intro");
+  if (!intro) return;
+  let done = false;
+  let seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) { seen = false; }
+
+  const foam = $("#introFoam");
+  const hint = $("#introShakeHint");
+
+  const unlock = () => {
+    document.body.classList.remove("intro-lock");
+    document.documentElement.classList.remove("intro-lock");
+    try { sessionStorage.setItem("introSeen", "1"); } catch (err) { /* sin storage */ }
+  };
+
+  const finish = (instant) => {
+    if (done) return;
+    done = true;
+    unlock();
+    if (foam) foam.classList.remove("active");
+    if (instant) {
+      intro.remove();
+      return;
+    }
+    playSfx("gem", 0.55);
+    window.setTimeout(() => {
+      if (!reduceMotion) {
+        spawnBurst({ left: window.innerWidth / 2 - 2, top: window.innerHeight / 2 - 2, width: 4, height: 4 }, [getAccent(), "#ffffff"]);
+      }
+    }, 320);
+    intro.classList.add("is-out");
+    window.setTimeout(() => {
+      intro.remove();
+      const title = $("#heroName");
+      if (title) {
+        title.setAttribute("tabindex", "-1");
+        try { title.focus({ preventScroll: true }); } catch (e) { /* sin foco */ }
+      }
+    }, 950);
+  };
+
+  if (seen || location.hash) {
+    finish(true);
+    return;
+  }
+
+  document.documentElement.classList.add("intro-lock");
+
+  /* Agitar el mouse: medir distancia acumulada del cursor */
+  let shakeDist = 0;
+  let lastX = null;
+  let lastY = null;
+  const SHAKE_THRESHOLD = 900;
+
+  const onMove = (event) => {
+    if (done) return;
+    const x = event.clientX;
+    const y = event.clientY;
+    if (lastX !== null && lastY !== null) {
+      const dx = x - lastX;
+      const dy = y - lastY;
+      shakeDist += Math.hypot(dx, dy);
+    }
+    lastX = x;
+    lastY = y;
+
+    if (shakeDist > SHAKE_THRESHOLD * 0.35 && hint) hint.textContent = "¡Casi abres la gaseosa!";
+    if (shakeDist >= SHAKE_THRESHOLD) {
+      window.removeEventListener("mousemove", onMove);
+      if (foam) foam.classList.add("active");
+      if (hint) hint.textContent = "¡¡¡PSSSSSSS!!!";
+      playSfx("pop", 0.5);
+      window.setTimeout(() => finish(false), 600);
+    }
+  };
+
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("keydown", (event) => {
+    if (done) return;
+    if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+      event.preventDefault();
+      finish(false);
+    }
+  });
+}
+
+/* ---------- Fondo: burbujas y motas de luz en canvas ---------- */
+function setupBgFx() {
+  const canvas = $("#bgfx");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let raf = 0;
+  let last = 0;
+  let frameCount = 0;
+  let tint = { r: 255, g: 255, b: 255 };
+  let bubbles = [];
+  let motes = [];
+  let orbs = [];
+
+  function readTint() {
+    let value = "";
+    try { value = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); } catch (e) { value = ""; }
+    const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
+    if (hex) {
+      let h = hex[1];
+      if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+      tint = { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+    } else {
+      const rgb = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(value);
+      if (rgb) tint = { r: +rgb[1], g: +rgb[2], b: +rgb[3] };
+    }
+  }
+
+  function makeBubble(spawnBottom) {
+    const r = Math.random() * 9 + 3;
+    return {
+      x: Math.random() * width,
+      y: spawnBottom ? height + r + Math.random() * 80 : Math.random() * height,
+      r: r,
+      vy: -(Math.random() * 0.3 + 0.1),
+      sway: Math.random() * Math.PI * 2,
+      swayAmp: Math.random() * 14 + 5,
+      a: Math.random() * 0.2 + 0.08
+    };
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const nBubbles = Math.min(44, Math.max(16, Math.round(width / 28)));
+    const nMotes = Math.min(64, Math.max(24, Math.round(width / 18)));
+    bubbles = Array.from({ length: nBubbles }, () => makeBubble(false));
+    motes = Array.from({ length: nMotes }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.5 + 0.4,
+      vx: (Math.random() - 0.5) * 0.08,
+      vy: -(Math.random() * 0.1 + 0.02),
+      a: Math.random() * 0.22 + 0.07
+    }));
+    orbs = Array.from({ length: 3 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.min(width, height) * (0.26 + Math.random() * 0.2),
+      vx: (Math.random() - 0.5) * 0.06,
+      vy: (Math.random() - 0.5) * 0.04,
+      a: 0.05 + Math.random() * 0.04
+    }));
+    readTint();
+    if (reduceMotion) draw(0);
+  }
+
+  function draw(dt) {
+    ctx.clearRect(0, 0, width, height);
+
+    /* Orbes suaves teñidos con el color del proyecto activo */
+    for (let i = 0; i < orbs.length; i++) {
+      const orb = orbs[i];
+      orb.x += orb.vx * dt;
+      orb.y += orb.vy * dt;
+      if (orb.x < -orb.r) orb.x = width + orb.r;
+      if (orb.x > width + orb.r) orb.x = -orb.r;
+      if (orb.y < -orb.r) orb.y = height + orb.r;
+      if (orb.y > height + orb.r) orb.y = -orb.r;
+      const grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
+      grad.addColorStop(0, "rgba(" + tint.r + "," + tint.g + "," + tint.b + "," + orb.a + ")");
+      grad.addColorStop(1, "rgba(" + tint.r + "," + tint.g + "," + tint.b + ",0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* Motas de luz que suben lentamente */
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      if (m.y < -6) { m.y = height + 6; m.x = Math.random() * width; }
+      if (m.x < -6) m.x = width + 6;
+      else if (m.x > width + 6) m.x = -6;
+      ctx.fillStyle = "rgba(" + tint.r + "," + tint.g + "," + tint.b + "," + m.a + ")";
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* Burbujas de fondo subiendo con balanceo */
+    for (let i = 0; i < bubbles.length; i++) {
+      const b = bubbles[i];
+      b.y += b.vy * dt;
+      b.sway += 0.012 * dt;
+      const x = b.x + Math.sin(b.sway) * b.swayAmp;
+      if (b.y < -b.r - 10) {
+        Object.assign(b, makeBubble(true));
+        continue;
+      }
+      ctx.strokeStyle = "rgba(255,255,255," + b.a + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255," + (b.a * 0.5) + ")";
+      ctx.beginPath();
+      ctx.arc(x - b.r * 0.34, b.y - b.r * 0.36, Math.max(0.7, b.r * 0.16), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function frame(now) {
+    raf = window.requestAnimationFrame(frame);
+    if (document.hidden || crystalModal.classList.contains("open") || document.body.classList.contains("intro-lock")) {
+      last = now;
+      return;
+    }
+    const dt = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now;
+    if (++frameCount % 45 === 0) readTint();
+    draw(dt);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  if (reduceMotion) return;
+  raf = window.requestAnimationFrame(frame);
+}
+
+setupIntro(); /* primero: la puerta de entrada no depende de nada más */
 renderProfile();
 renderBubbles();
 renderSkills();
 setAccent("#ffffff"); /* la web arranca en blanco neón */
+setupLang(); /* botón ES/EN + traducción inicial del DOM */
 fitSlides();
 window.addEventListener("resize", scheduleFit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
@@ -2834,6 +3561,7 @@ setupDottedCursor();
 setupNavBubbles();
 setupPressBubbles();
 setupRail();
+setupBgFx();
 </script>
 </body>
 </html>

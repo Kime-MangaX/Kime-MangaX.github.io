@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kime-mangax.github.io/sitemap.xml
